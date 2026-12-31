@@ -1,24 +1,47 @@
 # LureBox
 
-LureBox reviews what changes at runtime when you upgrade an MCP server. It also runs local npm, Python and script workloads in an isolated Virtax lab. It compares activity during install and runtime with a control guest. The CLI can show branch progress as it happens and write a static HTML summary that opens offline.
+LureBox checks what an MCP server does when you call a tool before and after an upgrade. It runs both versions in an isolated Virtax lab and shows whether the responses match and whether either version writes to disk.
 
-[Benign demo](docs/demo.md) / [Sprint D MCP review and timing procedure](docs/sprint-d.md) / [Sprint B measurements](docs/sprint-b.md) / [Package results](benchmarks/sprint-b/packages-run.json) / [Trial data](benchmarks/sprint-b/trials.jsonl)
+![Demo replay showing matching MCP tool responses and a scratch file written during the v1.0.1 call](docs/images/mcp-upgrade-replay.png)
 
-## Live Virtax results
+## What the upgrade changed
 
-- **MCP upgrade.** Both pinned versions of `format_release_note` returned the same result for the same typed inputs. Only v1.0.1 wrote a scratch file, and the review attributed it to the tool call. The unchanged v1.0.0 comparison recorded no scratch write.
-- **Initialized Point vs. cold boot.** Median guest lifecycle time was **0.81 s from a Point vs. 2.52 s cold** across five paired runs (3.1x speedup for this fixture). Both arms produced equivalent evidence. Setup, execution, cleanup and one-time Point capture are reported separately.
-- **Snapshot inspection.** A disposable copy of the retained Point contained the expected fixture marker. The copy and the retained Point were removed after inspection.
+We called `format_release_note` with `{"subject":"demo","checks":3,"approved":true}` in both versions of a pinned demo fixture. Both calls succeeded and returned the same result. LureBox traced a new scratch-file write to the v1.0.1 tool call.
 
-[Reproduce the MCP review and snapshot check](docs/sprint-d.md#mcp-upgrade-review) / [See the lifecycle timing breakdown](docs/sprint-d.md#virtax-lifecycle-timing)
+| Comparison | Tool response | Scratch-file writes |
+| --- | --- | --- |
+| v1.0.0 → v1.0.1 | Matched | Added during the v1.0.1 tool call |
+| v1.0.0 → v1.0.0 | Matched | None observed |
+
+We also opened a disposable copy of the retained Point, checked that the file contained the expected fixture marker, then removed both the copy and the Point. [Run the same comparison and inspect the snapshot](docs/sprint-d.md#mcp-upgrade-review).
+
+Download the [sample HTML report](docs/mcp-upgrade-sample.html) and open it in a browser to see how LureBox presents the tool-call write. The sample was reconstructed from the recorded fixture results.
+
+## Check the fixture locally
+
+Run this from the repository root with Python 3.11 or newer. The check needs no Virtax host or third-party packages.
+
+```sh
+python -m unittest discover -s tests -p "test_mcp_upgrade_fixtures.py" -v
+```
+
+The test starts both pinned MCP servers over stdio and calls `format_release_note`. Both return `demo: 3 checks, approved.` Only v1.0.1 writes the marker in the temporary test directory. This checks the fixture itself. The [live lab procedure](docs/sprint-d.md#mcp-upgrade-review) checks whether LureBox detects and attributes that write inside a Virtax guest.
+
+[Fixture source](fixtures/mcp-upgrade) · [Test source](tests/test_mcp_upgrade_fixtures.py)
+
+## What Virtax does
+
+A Virtax Point saves a running developer workstation with its project checkout, shell configuration and SSH agent loaded with a synthetic key. LureBox forks four guests from that Point so the checks can run in parallel with separate disks, networks and sinkholes.
+
+In five paired runs on Virtax 0.1.26, the median guest lifecycle took **0.81 s from an initialized Point** and **2.52 s from a cold boot**. Both produced equivalent evidence for the synthetic workload. The per-run timings exclude the one-time Point capture. [See the timing breakdown and reproduction steps](docs/sprint-d.md#virtax-lifecycle-timing).
+
+[Try the benign package demo](docs/demo.md) · [See the architecture](#how-it-works) · [Run offline checks](#offline-checks)
 
 ## How it works
 
-Virtax Points preserve a running workstation, including its project checkout, shell configuration and live SSH agent with a synthetic key. LureBox can start four independent checks from that same state without rebuilding the environment for each one. A second Point lets the clock check revisit the exact installed state.
+The standard lab runs local npm, Python and script workloads. It compares install and runtime activity with a control guest. An optional clock check forks from the install Point to revisit the same installed filesystem.
 
-The live CLI follows each branch from network creation through evidence collection. The offline report puts the verdict alongside measured timings, monitor gaps and rule counts. The [benign suite](docs/sprint-b.md) checks workload compatibility and verdicts separately.
-
-The MCP upgrade review runs the same named tool with the same typed JSON arguments in two versions. The offline report summarizes result equality and write phases. The pinned demo can also retain one short-lived Virtax Point for a follow-up check. [Run the MCP upgrade demo](docs/sprint-d.md#mcp-upgrade-review).
+In an MCP upgrade review, Runtime calls the tool in the target version and Diff calls it in the baseline version. The CLI shows branch progress, and the offline HTML report records whether the tool responses match and when each version wrote to disk.
 
 ```mermaid
 flowchart LR
