@@ -6,6 +6,22 @@ from lurebox.presentation import render_html
 
 
 class McpReviewPresentation(unittest.TestCase):
+    def test_missing_or_malformed_optional_child_clock_renders_unknown(self):
+        for child in (None, "invalid", {}, {"clock": []}, {"clock": {"requested_s": 1}}):
+            with self.subTest(child=child):
+                html = render_html({"branches": {"time-jump": child}})
+                self.assertIn("Measured child clock change &middot; Unknown", html)
+
+    def test_observation_counts_allow_only_nonnegative_integers_and_fixed_labels(self):
+        html = render_html({"mcp_review": {"branch_observations": {
+            "private": {"target_only": 123},
+            "network": {"target_only": "<img>private", "baseline_only": False},
+            "created": {"target_only": 0, "baseline_only": -1},
+        }}})
+        self.assertIn("File creations</th><td>0</td><td>Unknown", html)
+        self.assertIn("Sinkhole signatures</th><td>Unknown</td><td>Unknown", html)
+        self.assertNotIn("private", html)
+
     def test_complete_review_shows_only_fixed_summary_fields(self):
         report = {
             "mcp_review": {

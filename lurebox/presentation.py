@@ -6,6 +6,8 @@ import os
 import shutil
 from threading import Lock
 
+from .mcp_review import observation_rows
+
 BRANCHES = ("control", "install", "runtime", "diff", "time-jump")
 PHASES = {
     "waiting": "Waiting", "network": "Creating network", "sinkhole": "Starting sinkhole",
@@ -64,11 +66,15 @@ def number(value, suffix=""):
     return f"{value:,}{suffix}" if type(value) is int else "Unknown"
 
 
+def _mapping(value):
+    return value if isinstance(value, dict) else {}
+
+
 def coverage(branch):
-    trace = branch.get("trace") or {}
-    calls = trace.get("syscalls") or {}
-    tap = branch.get("traffic") or {}
-    sink = branch.get("sinkhole_coverage") or {}
+    trace = _mapping(branch.get("trace"))
+    calls = _mapping(trace.get("syscalls"))
+    tap = _mapping(branch.get("traffic"))
+    sink = _mapping(branch.get("sinkhole_coverage"))
 
     def status(monitor, *checks):
         if not monitor:
@@ -118,7 +124,9 @@ def render_mcp_review(review):
     rows = (
         ("Review status", status_label),
         ("General behavior verdict", behavior_label),
+        ("Both calls succeeded", boolean("calls_succeeded")),
         ("Tool results match", boolean("result_match")),
+        ("Telemetry complete", boolean("telemetry_complete")),
         ("Control scratch write", boolean("control_scratch_write")),
         ("Install scratch write", boolean("install_scratch_write")),
         ("Baseline write phases", phases("baseline_phases")),
@@ -127,7 +135,17 @@ def render_mcp_review(review):
         ("Added write phases", phases("added_phases")),
     )
     items = "".join(f"<li>{label}<b>{value}</b></li>" for label, value in rows)
-    return f"<section><h2>MCP upgrade review</h2><ul>{items}</ul></section>"
+    comparison = ""
+    if "branch_observations" in review:
+        counts = "".join(f"<tr><th>{label}</th><td>{target}</td><td>{baseline}</td></tr>"
+                         for label, target, baseline in observation_rows(review))
+        comparison = (
+            "<h3>Branch observations before control subtraction</h3>"
+            "<p>Distinct observations across each entire run. Only the fixture scratch marker "
+            "has phase information. File changes cover selected snapshots.</p>"
+            "<table><thead><tr><th>Observation</th><th>Target only</th><th>Baseline only</th>"
+            f"</tr></thead><tbody>{counts}</tbody></table>")
+    return f"<section><h2>MCP upgrade review</h2><ul>{items}</ul>{comparison}</section>"
 
 
 STYLE = """
@@ -184,7 +202,7 @@ def render_html(report):
     durations = {}
     rows = []
     for name in names:
-        branch = branches.get(name) or {}
+        branch = _mapping(branches.get(name))
         rc = branch.get("exec_returncode")
         ms = branch.get("exec_duration_ms")
         durations[name] = ms if type(ms) is int and ms >= 0 and type(rc) is int else None
@@ -208,7 +226,7 @@ def render_html(report):
                 values = diff.get(key)
                 baseline += f"<br>{label} &middot; {len(values) if isinstance(values, list) else 'Unknown'}"
     if "time-jump" in names:
-        clock = (branches.get("time-jump") or {}).get("clock") or {}
+        clock = _mapping(_mapping(branches.get("time-jump")).get("clock"))
         baseline += "<br>Measured child clock change &middot; " + number(clock.get("actual_s"), " s")
     errors = report.get("errors")
     error_count = number(len(errors) if isinstance(errors, list) else None)
@@ -225,8 +243,9 @@ def render_html(report):
 <section><h2>Guest wrapper time</h2><p>Each bar includes tracer setup, workload and shutdown. The longest measured call sets the scale.
 Parallel durations overlap. Wall time includes setup and cleanup.</p>
 <div class="chart">{bars}</div></section>
-<section><h2>Branch coverage</h2><p>Trace includes workload syscall attempts. TAP covers guest IPv4 traffic.</p>
-<table aria-label="Exit status and monitor coverage"><thead><tr><th>Branch</th><th>Exit</th><th>Trace</th><th>TAP</th><th>Sink</th></tr></thead>
+<section><h2>Monitor health</h2><p>These badges summarize syscall recording, IPv4 packet capture and sinkhole log collection.
+The MCP review checks filesystem snapshots and scratch phase records separately.</p>
+<table aria-label="Exit status and monitor health"><thead><tr><th>Branch</th><th>Exit</th><th>Syscall attempts</th><th>IPv4 TAP</th><th>Sinkhole log</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table><p>Partial indicates a failed check or data loss. Unknown means the report lacks a measurement.</p></section>
 <section class="split"><div><h2>Findings by rule &middot; {count}</h2>
 {"<ul>" + rules + "</ul>" if rules else "<p>No recorded rule counts.</p>"}</div>

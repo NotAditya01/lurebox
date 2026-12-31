@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from .mcp_review import compare_review
+from .mcp_review import compare_review, observation_rows
 
 CANARY_PREFIXES = (
     "/home/dev/.aws/credentials",
@@ -81,39 +81,75 @@ def _vfs_signature(ev: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
     return (ev.get("path", ""), tuple(sorted(ev.get("flags", []))))
 
 
+def _mapping(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _records(value):
+    return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
+
+
+def _valid_records(value, valid):
+    return isinstance(value, list) and all(isinstance(item, dict) and valid(item) for item in value)
+
+
+def _valid_network(ev, *, require_fields=True):
+    fields = {"dns": ("qname",), "tls_sni": ("sni",), "http": ("method", "host", "path"),
+              "dns_error": ()}
+    kind = ev.get("kind", "")
+    if not isinstance(kind, str) or (require_fields and kind not in fields):
+        return False
+    default = None if require_fields else ""
+    return all(isinstance(ev.get(key, default), str) for key in fields.get(kind, ()))
+
+
+def _valid_vfs(ev):
+    flags = ev.get("flags")
+    return (isinstance(ev.get("path"), str) and bool(ev["path"])
+            and isinstance(flags, list) and all(isinstance(flag, str) for flag in flags))
+
+
 def subtract_control_noise(
     control_branch: Dict[str, Any],
     branch: Dict[str, Any],
 ) -> Tuple[Dict[str, Any], int]:
     """Subtract events already present in Branch 1 (`control`) from an analysis branch."""
-    ctrl_trace = control_branch.get("trace") or {}
-    ctrl_net = control_branch.get("sinkhole_events") or []
+    ctrl_trace = _mapping(control_branch.get("trace"))
+    ctrl_net = _records(control_branch.get("sinkhole_events"))
 
-    base_execs: Set[str] = {e.get("filename", "") for e in (ctrl_trace.get("execs") or [])}
+    base_execs: Set[str] = {e.get("filename", "") for e in _records(ctrl_trace.get("execs"))
+                           if isinstance(e.get("filename"), str)}
     base_vfs: Set[Tuple[str, Tuple[str, ...]]] = {
-        _vfs_signature(v) for v in (ctrl_trace.get("vfs_events") or [])
+        _vfs_signature(v) for v in _records(ctrl_trace.get("vfs_events")) if _valid_vfs(v)
     }
-    base_net: Set[Tuple[str, str]] = {_net_signature(n) for n in ctrl_net}
+    base_net: Set[Tuple[str, str]] = {_net_signature(n) for n in ctrl_net
+                                     if _valid_network(n, require_fields=False)}
     base_fs_created: Set[str] = {
-        f.get("path", "") for f in ((ctrl_trace.get("fs_diff") or {}).get("created") or [])
+        f["path"] for f in _records(_mapping(ctrl_trace.get("fs_diff")).get("created"))
+        if isinstance(f.get("path"), str)
     }
     base_fs_modified: Set[str] = {
-        f.get("path", "") for f in ((ctrl_trace.get("fs_diff") or {}).get("modified") or [])
+        f["path"] for f in _records(_mapping(ctrl_trace.get("fs_diff")).get("modified"))
+        if isinstance(f.get("path"), str)
     }
 
-    trace = branch.get("trace") or {}
-    net_events = branch.get("sinkhole_events") or []
+    trace = _mapping(branch.get("trace"))
+    net_events = _records(branch.get("sinkhole_events"))
     subtracted = 0
 
     filtered_execs = []
-    for e in trace.get("execs") or []:
+    for e in _records(trace.get("execs")):
+        if not isinstance(e.get("filename"), str):
+            continue
         if e.get("filename", "") in base_execs:
             subtracted += 1
         else:
             filtered_execs.append(e)
 
     filtered_vfs = []
-    for v in trace.get("vfs_events") or []:
+    for v in _records(trace.get("vfs_events")):
+        if not _valid_vfs(v):
+            continue
         if _vfs_signature(v) in base_vfs:
             subtracted += 1
         else:
@@ -121,28 +157,34 @@ def subtract_control_noise(
 
     filtered_net = []
     for n in net_events:
+        if not _valid_network(n, require_fields=False):
+            continue
         if _net_signature(n) in base_net:
             subtracted += 1
         else:
             filtered_net.append(n)
 
-    fs_diff = trace.get("fs_diff") or {}
+    fs_diff = _mapping(trace.get("fs_diff"))
     filtered_created = []
-    for f in fs_diff.get("created") or []:
+    for f in _records(fs_diff.get("created")):
+        if not isinstance(f.get("path"), str):
+            continue
         if f.get("path", "") in base_fs_created:
             subtracted += 1
         else:
             filtered_created.append(f)
 
     filtered_modified = []
-    for f in fs_diff.get("modified") or []:
+    for f in _records(fs_diff.get("modified")):
+        if not isinstance(f.get("path"), str):
+            continue
         if f.get("path", "") in base_fs_modified:
             subtracted += 1
         else:
             filtered_modified.append(f)
 
-    traffic = branch.get("traffic") or {}
-    base = control_branch.get("traffic") or {}
+    traffic = _mapping(branch.get("traffic"))
+    base = _mapping(control_branch.get("traffic"))
     ports = Counter(traffic.get("ports", {})) - Counter(base.get("ports", {}))
     dns = {key: max(0, traffic.get(key, 0) - base.get(key, 0))
            for key in ("dns_large", "dns_long_label")}
@@ -465,17 +507,49 @@ def _verdict(findings, incomplete=False):
     return "INCONCLUSIVE" if incomplete else "CLEAN"
 
 
-def _coverage_errors(name, branch):
-    if branch.get("error"):
-        yield branch["error"]
-    trace = branch.get("trace") or {}
-    if branch.get("exec_returncode", 0) != 0:
-        yield "workload did not complete"
+def _snapshot_evidence_complete(fs):
+    def recorded(state):
+        return (isinstance(state, dict) and isinstance(state.get("sha256"), str)
+                and re.fullmatch(r"[0-9a-f]{64}", state["sha256"])
+                and isinstance(state.get("mode"), str) and state["mode"])
+
+    if not isinstance(fs, dict):
+        return False
+    for kind in ("created", "modified", "deleted"):
+        if not isinstance(fs.get(kind), list):
+            return False
+        for change in fs[kind]:
+            if (not isinstance(change, dict) or not isinstance(change.get("path"), str)
+                    or not change["path"]):
+                return False
+            states = (change.get("before"), change.get("after")) if kind == "modified" else (change,)
+            if not all(recorded(state) for state in states):
+                return False
+    return True
+
+
+def _monitoring_errors(name, branch, *, named=False):
+    trace = _mapping(branch.get("trace"))
     # Older reports already contain exec_returncode and tracefs.
     current = "traffic" in branch or "syscalls" in trace or "sinkhole_coverage" in branch
-    if trace and not current and name != "time-jump":
+    if trace and not current and name != "time-jump" and not named:
         return
-    sink = branch.get("sinkhole_coverage", {})
+    sink = _mapping(branch.get("sinkhole_coverage"))
+    if named:
+        if any(type(sink.get(key)) is not bool for key in ("failed", "truncated")):
+            yield "sinkhole coverage unverified"
+        if not _valid_records(branch.get("sinkhole_events"), _valid_network):
+            yield "sinkhole observations unavailable"
+        if not isinstance(trace.get("watch_failures"), list):
+            yield "filesystem watch status unavailable"
+        if (_mapping(trace.get("tracefs")).get("sched_exec") is not True
+                or not _valid_records(trace.get("execs"),
+                                      lambda e: isinstance(e.get("filename"), str) and bool(e["filename"]))):
+            yield "process observations unavailable"
+        if not _snapshot_evidence_complete(trace.get("fs_diff")):
+            yield "filesystem snapshots unavailable"
+        if not _valid_records(trace.get("vfs_events"), _valid_vfs):
+            yield "filesystem events unavailable"
     if sink.get("truncated"):
         yield "sinkhole log truncated"
     if sink.get("failed"):
@@ -483,22 +557,56 @@ def _coverage_errors(name, branch):
     if trace.get("watch_failures"):
         yield "filesystem watch registration failed"
     if name == "time-jump":
-        clock = branch.get("clock", {})
-        if not clock.get("requested_s") or clock.get("actual_s") != clock["requested_s"]:
+        clock = _mapping(branch.get("clock"))
+        if (type(clock.get("requested_s")) is not int or clock["requested_s"] <= 0
+                or type(clock.get("actual_s")) is not int or clock["actual_s"] != clock["requested_s"]):
             yield "guest clock advance unverified"
-    calls = trace.get("syscalls") or {}
+    calls = _mapping(trace.get("syscalls"))
     enabled = calls.get("enabled") or {}
+    if not isinstance(enabled, dict):
+        enabled = {}
     for key in ("openat", "connect"):
-        if not enabled.get(key):
+        if not enabled.get(key) or (named and enabled.get(key) is not True):
             yield f"{key} tracing unavailable"
-    if not calls.get("workload_seen"):
+    if not calls.get("workload_seen") or (named and calls.get("workload_seen") is not True):
         yield "workload exec missing from trace"
-    if not calls.get("openat"):
+    if not calls.get("openat") or (named and (type(calls["openat"]) is not int or calls["openat"] < 1)):
         yield "no workload openat observed"
-    for label, monitor in (("syscall", calls), ("TAP", branch.get("traffic") or {})):
-        if (not monitor.get("enabled") or not monitor.get("ready") or monitor.get("failed", True)
-                or monitor.get("dropped") != 0 or monitor.get("truncated", True)):
+    for label, monitor in (("syscall", calls), ("TAP", _mapping(branch.get("traffic")))):
+        if named:
+            healthy = (monitor.get("ready") is True and monitor.get("failed") is False
+                       and monitor.get("truncated") is False and type(monitor.get("dropped")) is int
+                       and monitor["dropped"] == 0 and (label == "syscall" or monitor.get("enabled") is True))
+        else:
+            healthy = (monitor.get("enabled") and monitor.get("ready") and not monitor.get("failed", True)
+                       and monitor.get("dropped") == 0 and not monitor.get("truncated", True))
+        if not healthy:
             yield f"{label} coverage incomplete"
+
+
+def _branch_observations(target, baseline):
+    """Compare original branch sets. Only counts leave this function."""
+    def signatures(branch):
+        trace = branch["trace"]
+        fs = trace["fs_diff"]
+
+        def state(item):
+            return item["sha256"], item["mode"]
+
+        return {
+            "created": {(f["path"], state(f)) for f in fs["created"]},
+            "modified": {(f["path"], state(f["before"]), state(f["after"]))
+                         for f in fs["modified"]},
+            "deleted": {(f["path"], state(f)) for f in fs["deleted"]},
+            "executables": {e["filename"] for e in trace["execs"]},
+            # Empty names are recorded observations. DNS errors share one signature
+            # because the sinkhole does not provide a reliable peer or query for them.
+            "network": {_net_signature(event) for event in branch["sinkhole_events"]},
+        }
+
+    left, right = signatures(target), signatures(baseline)
+    return {key: {"target_only": len(values - right[key]), "baseline_only": len(right[key] - values)}
+            for key, values in left.items()}
 
 
 def evaluate_run(
@@ -508,7 +616,7 @@ def evaluate_run(
     mcp_tool: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Subtract Branch 1 (`control`) noise from Branches 2-4 and compute deterministic verdict."""
-    control = branches.get("control") or {}
+    control = _mapping(branches.get("control"))
     cleaned_by_branch: Dict[str, Dict[str, Any]] = {}
     noise_subtracted_by_branch: Dict[str, int] = {}
     all_findings: List[Dict[str, Any]] = []
@@ -516,8 +624,23 @@ def evaluate_run(
     errors = []
     verdicts = {}
     incomplete = set()
+    monitoring_gaps = set()
     for name, branch in branches.items():
-        for reason in _coverage_errors(name, branch):
+        if not isinstance(branch, dict):
+            incomplete.add(name)
+            monitoring_gaps.add(name)
+            errors.append(f"{name}: branch unavailable")
+            continue
+        named = mcp_tool is not None and name != "time-jump"
+        reasons = list(_monitoring_errors(name, branch, named=named))
+        if reasons:
+            monitoring_gaps.add(name)
+        if branch.get("error"):
+            reasons.insert(0, branch["error"])
+        rc = branch.get("exec_returncode", None if named else 0)
+        if rc != 0 or (named and type(rc) is not int):
+            reasons.append("workload did not complete")
+        for reason in reasons:
             incomplete.add(name)
             errors.append(f"{name}: {reason}")
     for name in ("control", "install", "runtime", "diff"):
@@ -525,9 +648,16 @@ def evaluate_run(
             incomplete.add(name)
             errors.append(f"{name}: branch missing")
 
+    review = None
+    observations = None
+    if mcp_tool is not None:
+        review = compare_review(branches, mcp_tool, incomplete, monitoring_gaps)
+        if has_baseline_version and review["status"] == "complete":
+            observations = _branch_observations(branches["runtime"], branches["diff"])
+
     analysis_order = ["install", "runtime", "diff", "time-jump"]
     for bname in analysis_order:
-        if bname not in branches:
+        if not isinstance(branches.get(bname), dict):
             continue
         cleaned, sub_count = subtract_control_noise(control, branches[bname])
         cleaned_by_branch[bname] = cleaned
@@ -539,8 +669,11 @@ def evaluate_run(
         all_findings.extend(findings)
 
     version_diff: Optional[Dict[str, Any]] = None
-    if has_baseline_version and "runtime" in cleaned_by_branch and "diff" in cleaned_by_branch:
+    if (has_baseline_version and "runtime" in cleaned_by_branch and "diff" in cleaned_by_branch
+            and (review is None or observations is not None)):
         version_diff = compute_version_diff(cleaned_by_branch["runtime"], cleaned_by_branch["diff"])
+    if review is not None:
+        review["branch_observations"] = observations
 
     score = sum(SEVERITY_SCORES.get(f["severity"], 0) for f in all_findings)
     evaluation = {
@@ -553,12 +686,11 @@ def evaluate_run(
         "total_noise_subtracted": sum(noise_subtracted_by_branch.values()),
         "version_diff": version_diff,
     }
-    if mcp_tool is not None:
-        review = compare_review(branches, mcp_tool, incomplete)
+    if review is not None:
         review["behavior_verdict"] = evaluation["verdict"]
         evaluation["mcp_review"] = review
         if review["status"] == "inconclusive":
-            errors.append("MCP review: matching successful calls or scratch monitoring unverified")
+            errors.append("MCP review: successful calls, monitoring or quiet scratch control unverified")
             evaluation["verdict"] = "INCONCLUSIVE"
     return evaluation
 
@@ -566,7 +698,7 @@ def evaluate_run(
 def redact_report(branches, evaluation):
     """Keep matching and control subtraction private, publish only safe evidence."""
     tokens = {token[key] for b in branches.values()
-              for token in (b.get("trace") or {}).get("canary_tokens", [])
+              for token in _records(_mapping(_mapping(b).get("trace")).get("canary_tokens"))
               for key in ("value", "b64") if token.get(key)}
 
     def safe_line(line):
@@ -579,17 +711,19 @@ def redact_report(branches, evaluation):
         return "[redacted]"
 
     for branch in branches.values():
+        if not isinstance(branch, dict):
+            continue
         branch.pop("_mcp_result_digest", None)
-        trace = branch.get("trace") or {}
-        for token in trace.get("canary_tokens", []):
+        trace = _mapping(branch.get("trace"))
+        for token in _records(trace.get("canary_tokens")):
             for key in ("value", "b64"):
                 if key in token:
                     token[key] = "[redacted]"
-        for change in (trace.get("fs_diff") or {}).get("modified", []):
+        for change in _records(_mapping(trace.get("fs_diff")).get("modified")):
             for key in ("diff", "added_lines"):
                 if key in change:
                     change[key] = list(map(safe_line, change[key]))
-        for event in branch.get("sinkhole_events", []):
+        for event in _records(branch.get("sinkhole_events")):
             for key in ("qname", "sni", "host", "path", "headers", "body_preview", "error"):
                 if key in event:
                     event[key] = {} if key == "headers" else "[redacted]"
@@ -642,10 +776,10 @@ def format_terminal_report(report: Dict[str, Any]) -> str:
     lines.append("  " + "-" * 70)
     for bname in ("control", "install", "runtime", "diff", "time-jump"):
         b = report["branches"].get(bname)
-        if not b:
+        if not isinstance(b, dict) or not b:
             continue
         tel = b.get("host_telemetry") or {}
-        tr = b.get("trace") or {}
+        tr = _mapping(b.get("trace"))
         tpid = tr.get("tracer_pid_check")
         cow_d = tel.get("vmm_pss_dirty_kib")
         if cow_d is None:
@@ -665,13 +799,14 @@ def format_terminal_report(report: Dict[str, Any]) -> str:
         if bname in report.get("branch_verdicts", {}) and "exec_returncode" in b:
             rc = b["exec_returncode"]
             lines.append(f"    {bname} exit={rc if rc is not None else '-'}  {report['branch_verdicts'][bname]}")
-        if "traffic" in b:
-            calls, traffic = tr.get("syscalls", {}), b["traffic"]
+        if _mapping(b.get("traffic")):
+            calls, traffic = _mapping(tr.get("syscalls")), b["traffic"]
             lines.append(f"    attempts openat={calls.get('openat', '-')} connect={calls.get('connect', '-')}"
-                         f"  TAP packets={traffic['observed']} ports={traffic['ports']} large DNS={traffic['dns_large']}"
-                         f" long labels={traffic.get('dns_long_label', 0)}")
-        if b.get("clock"):
-            lines.append(f"    Guest clock delta (seconds): {b['clock']['actual_s']}")
+                         f"  TAP packets={traffic.get('observed', '-')} ports={traffic.get('ports', '-')}"
+                         f" large DNS={traffic.get('dns_large', '-')} long labels={traffic.get('dns_long_label', '-')}")
+        if bname == "time-jump" or "clock" in b:
+            actual = _mapping(b.get("clock")).get("actual_s")
+            lines.append(f"    Guest clock delta (seconds): {actual if type(actual) is int else 'unverified'}")
     for name, pid in report.get("retained_points", {}).items():
         lines.append(f"  Retained {name} Point: {pid}")
     for error in report.get("errors", []):
@@ -689,7 +824,7 @@ def format_terminal_report(report: Dict[str, Any]) -> str:
     vdiff = report.get("version_diff")
     if vdiff is not None:
         lines.append("")
-        lines.append("Version Diff (target runtime vs. clean baseline):")
+        lines.append("Version Diff (target runtime vs. supplied baseline, control subtracted):")
         lines.append(f"  Added canary reads      : {', '.join(vdiff['added_canary_reads']) or 'none'}")
         exfils = [f"{l['source']} -> {l['destination']} ({l['encoding']})" for l in (vdiff.get('added_canary_exfiltrations') or [])]
         lines.append(f"  Added canary exfils     : {'; '.join(exfils) or 'none'}")
@@ -714,6 +849,10 @@ def format_terminal_report(report: Dict[str, Any]) -> str:
         lines.append(f"MCP upgrade review ({review['status']})")
         lines.append(f"  General behavior verdict: {review['behavior_verdict']}")
         lines.append(f"  Tool: {review['tool']}")
+        for key, label in (("calls_succeeded", "Both calls succeeded"),
+                           ("telemetry_complete", "Telemetry complete")):
+            value = review.get(key)
+            lines.append(f"  {label}: " + ("yes" if value is True else "no" if value is False else "unverified"))
         match = {True: "match", False: "differ", None: "unverified"}[review["result_match"]]
         lines.append(f"  Call results: {match}")
         lines.append(f"  Scratch write: {review['scratch_path']}")
@@ -722,6 +861,11 @@ def format_terminal_report(report: Dict[str, Any]) -> str:
         lines.append(f"    Baseline: {writes('baseline_phases')}")
         lines.append(f"    Target: {writes('target_phases')}")
         lines.append(f"    Added target phases: {writes('added_phases')}")
+        if "branch_observations" in review:
+            lines.append("  Whole branches before control subtraction (target only / baseline only)")
+            lines.append("    Selected snapshots and events, no tool or phase attribution")
+            for label, target, baseline in observation_rows(review):
+                lines.append(f"    {label}: {target} / {baseline}")
 
     lines.append("=" * 74)
     return "\n".join(lines)

@@ -656,12 +656,15 @@ def detonate(
         errors.extend(evaluation["errors"])
         review = evaluation.get("mcp_review")
         if runtime_capture is not None:
-            if (review["status"] == "complete" and review["target_phases"] == ["tool_call"]
+            if (review["status"] == "complete" and review["result_match"] is True
+                    and review["target_phases"] == ["tool_call"]
                     and review["baseline_phases"] == [] and review["install_scratch_write"] is False):
                 try:
                     evaluation["demo_snapshot"] = runtime_capture(client, machines["runtime"])
                 except Exception:
                     errors.append("demo snapshot: capture failed")
+            elif review["status"] == "complete" and review["result_match"] is not True:
+                errors.append("demo snapshot: matching results required")
             elif review["status"] == "complete":
                 errors.append("demo snapshot: isolated tool-call scratch write unavailable")
         if freeze_on_alert:

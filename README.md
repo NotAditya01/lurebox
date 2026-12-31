@@ -15,7 +15,7 @@ We called `format_release_note` with `{"subject":"demo","checks":3,"approved":tr
 
 We also opened a disposable copy of the retained Point, checked that the file contained the expected fixture marker, then removed both the copy and the Point. [Run the same comparison and inspect the snapshot](docs/sprint-d.md#mcp-upgrade-review).
 
-Download the [sample HTML report](docs/mcp-upgrade-sample.html) and open it in a browser to see how LureBox presents the tool-call write. The sample was reconstructed from the recorded fixture results.
+The [sample HTML report](docs/mcp-upgrade-sample.html) presents the tool-call write using recorded results from the original fixture demo.
 
 ## Check the fixture locally
 
@@ -41,7 +41,7 @@ In five paired runs on Virtax 0.1.26, the median guest lifecycle took **0.81 s f
 
 The standard lab runs local npm, Python and script workloads. It compares install and runtime activity with a control guest. An optional clock check forks from the install Point to revisit the same installed filesystem.
 
-In an MCP upgrade review, Runtime calls the tool in the target version and Diff calls it in the baseline version. The CLI shows branch progress, and the offline HTML report records whether the tool responses match and when each version wrote to disk.
+In an MCP upgrade review, Runtime calls the tool in the target version and Diff calls it in the baseline version. The report separates response equality from monitoring completeness. It compares selected file snapshots, executable names and sinkhole observations across whole branches. Only the demo scratch marker has phase information.
 
 ```mermaid
 flowchart LR

@@ -121,14 +121,37 @@ def result_digest(stdout):
     return value if _DIGEST.fullmatch(value) else None
 
 
-def compare_review(branches, tool, incomplete):
+def observation_rows(review):
+    """Fixed labels and measured counts only, including for saved reports."""
+    observations = review.get("branch_observations")
+    for key, label in (("created", "File creations"), ("modified", "File modifications"),
+                       ("deleted", "File deletions"), ("executables", "Executable names"),
+                       ("network", "Sinkhole signatures")):
+        counts = observations.get(key) if isinstance(observations, dict) else None
+        values = []
+        for side in ("target_only", "baseline_only"):
+            n = counts.get(side) if isinstance(counts, dict) else None
+            values.append(str(n) if type(n) is int and n >= 0 else "Unknown")
+        yield label, *values
+
+
+def compare_review(branches, tool, incomplete, monitoring_gaps=None):
     names = ("control", "install", "runtime", "diff")
-    observations = {name: branches.get(name, {}).get("trace", {}).get("mcp_scratch", {}) for name in names}
+    if monitoring_gaps is None:
+        monitoring_gaps = incomplete
+
+    def branch_data(name):
+        branch = branches.get(name)
+        return branch if isinstance(branch, dict) else {}
 
     def observed(name, expected_phases, valid_writes):
-        item = observations[name]
+        trace = branch_data(name).get("trace")
+        item = trace.get("mcp_scratch") if isinstance(trace, dict) else None
+        if not isinstance(item, dict) or name in monitoring_gaps:
+            return None
         writes = item.get("writes")
         if (item.get("ready") is True and item.get("phases") == expected_phases
+                and all(type(index) is int for index in item["phases"])
                 and isinstance(writes, list) and all(type(phase) is int and phase in valid_writes for phase in writes)):
             return set(writes)
 
@@ -137,19 +160,36 @@ def compare_review(branches, tool, incomplete):
     phase_indices = list(range(len(PHASES)))
     target = observed("runtime", phase_indices, set(phase_indices))
     baseline = observed("diff", phase_indices, set(phase_indices))
-    target_digest = branches.get("runtime", {}).get("_mcp_result_digest")
-    baseline_digest = branches.get("diff", {}).get("_mcp_result_digest")
-    result_match = target_digest == baseline_digest if target_digest and baseline_digest else None
+
+    def call_evidence(name):
+        branch = branch_data(name)
+        digest = branch.get("_mcp_result_digest")
+        rc = branch.get("exec_returncode")
+        if type(rc) is not int:
+            return None, None
+        if rc != 0:
+            return False, None
+        if not isinstance(digest, str) or not _DIGEST.fullmatch(digest):
+            return None, None
+        return True, digest
+
+    target_ok, target_digest = call_evidence("runtime")
+    baseline_ok, baseline_digest = call_evidence("diff")
+    calls_succeeded = False if False in (target_ok, baseline_ok) else target_ok and baseline_ok
+    result_match = target_digest == baseline_digest if calls_succeeded else None
 
     def labels(writes):
         return None if writes is None else [PHASES[index] for index in sorted(writes)]
 
-    complete = (not incomplete.intersection(names) and result_match is True and control == set()
-                and all(writes is not None for writes in (install, target, baseline)))
+    telemetry_complete = all(writes is not None for writes in (control, install, target, baseline))
+    complete = (not incomplete.intersection(names) and calls_succeeded
+                and telemetry_complete and control == set())
     added = labels(target - baseline) if complete else None
     return {
         "tool": tool,
         "status": "complete" if complete else "inconclusive",
+        "calls_succeeded": calls_succeeded,
+        "telemetry_complete": telemetry_complete,
         "result_match": result_match,
         "scratch_path": SCRATCH_PATH,
         "control_scratch_write": bool(control) if control is not None else None,
