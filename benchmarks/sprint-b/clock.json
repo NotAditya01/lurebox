@@ -1,0 +1,13 @@
+{
+  "verdict": "CLEAN",
+  "risk_score": 0,
+  "wall_ms": 7341,
+  "ages_s": {
+    "install": 4,
+    "time-jump": 1209604
+  },
+  "host_clock_shift_s": 0.0,
+  "errors": [],
+  "findings": [],
+  "retained": 0
+}

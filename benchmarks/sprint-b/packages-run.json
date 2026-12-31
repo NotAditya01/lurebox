@@ -1,0 +1,601 @@
+{
+  "complete": true,
+  "npm_version": "10.9.9",
+  "docker": true,
+  "cases": [
+    {
+      "name": "chalk",
+      "kind": "npm",
+      "version": "5.4.1",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 5615,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      },
+      "docker": {
+        "ok": true,
+        "npm_version": {
+          "rc": 0,
+          "ms": 107
+        },
+        "install": {
+          "rc": 0,
+          "ms": 336
+        },
+        "import": {
+          "rc": 0,
+          "ms": 35
+        }
+      }
+    },
+    {
+      "name": "lodash",
+      "kind": "npm",
+      "version": "4.17.21",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 6313,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      },
+      "docker": {
+        "ok": true,
+        "npm_version": {
+          "rc": 0,
+          "ms": 108
+        },
+        "install": {
+          "rc": 0,
+          "ms": 379
+        },
+        "import": {
+          "rc": 0,
+          "ms": 67
+        }
+      }
+    },
+    {
+      "name": "ms",
+      "kind": "npm",
+      "version": "2.1.3",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 6102,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      },
+      "docker": {
+        "ok": true,
+        "npm_version": {
+          "rc": 0,
+          "ms": 180
+        },
+        "install": {
+          "rc": 0,
+          "ms": 383
+        },
+        "import": {
+          "rc": 0,
+          "ms": 29
+        }
+      }
+    },
+    {
+      "name": "picocolors",
+      "kind": "npm",
+      "version": "1.1.1",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 5832,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      },
+      "docker": {
+        "ok": true,
+        "npm_version": {
+          "rc": 0,
+          "ms": 117
+        },
+        "install": {
+          "rc": 0,
+          "ms": 383
+        },
+        "import": {
+          "rc": 0,
+          "ms": 40
+        }
+      }
+    },
+    {
+      "name": "is-number",
+      "kind": "npm",
+      "version": "7.0.0",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 5958,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      },
+      "docker": {
+        "ok": true,
+        "npm_version": {
+          "rc": 0,
+          "ms": 164
+        },
+        "install": {
+          "rc": 0,
+          "ms": 345
+        },
+        "import": {
+          "rc": 0,
+          "ms": 60
+        }
+      }
+    },
+    {
+      "name": "escape-string-regexp",
+      "kind": "npm",
+      "version": "5.0.0",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 6153,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      },
+      "docker": {
+        "ok": true,
+        "npm_version": {
+          "rc": 0,
+          "ms": 118
+        },
+        "install": {
+          "rc": 0,
+          "ms": 348
+        },
+        "import": {
+          "rc": 0,
+          "ms": 28
+        }
+      }
+    },
+    {
+      "name": "requests",
+      "kind": "python",
+      "version": "2.32.5",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 6623,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      }
+    },
+    {
+      "name": "idna",
+      "kind": "python",
+      "version": "3.11",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 6374,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      }
+    },
+    {
+      "name": "packaging",
+      "kind": "python",
+      "version": "25.0",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 5646,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      }
+    },
+    {
+      "name": "six",
+      "kind": "python",
+      "version": "1.17.0",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 5522,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      }
+    },
+    {
+      "name": "attrs",
+      "kind": "python",
+      "version": "25.4.0",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 5607,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      }
+    },
+    {
+      "name": "python-dateutil",
+      "kind": "python",
+      "version": "2.9.0.post0",
+      "status": "completed",
+      "lurebox": {
+        "exits": {
+          "control": 0,
+          "install": 0,
+          "runtime": 0,
+          "diff": 0
+        },
+        "coverage": {
+          "control": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "install": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "runtime": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          },
+          "diff": {
+            "trace": true,
+            "tap": true,
+            "sink": true
+          }
+        },
+        "errors": [],
+        "wall_ms": 6003,
+        "score": 0,
+        "verdict": "CLEAN",
+        "rules": [],
+        "ok": true
+      }
+    }
+  ]
+}

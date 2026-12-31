@@ -1,0 +1,115 @@
+[
+  {
+    "name": "chalk",
+    "version": "5.4.1",
+    "kind": "npm",
+    "module": "chalk",
+    "files": {
+      "package.tgz": "84b8b9f386a76781f4482279af42d131ba852315388643999e15f95b47ffd0da"
+    }
+  },
+  {
+    "name": "lodash",
+    "version": "4.17.21",
+    "kind": "npm",
+    "module": "lodash",
+    "files": {
+      "package.tgz": "6a087ac9e5702a0c9d60fbcd48696012646ec8df1491dea472b150e79fcaf804"
+    }
+  },
+  {
+    "name": "ms",
+    "version": "2.1.3",
+    "kind": "npm",
+    "module": "ms",
+    "files": {
+      "package.tgz": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6"
+    }
+  },
+  {
+    "name": "picocolors",
+    "version": "1.1.1",
+    "kind": "npm",
+    "module": "picocolors",
+    "files": {
+      "package.tgz": "d3aedb2807967b7eb37fd11b03b7e3701e725af79c650d0812ff7213f8f882d9"
+    }
+  },
+  {
+    "name": "is-number",
+    "version": "7.0.0",
+    "kind": "npm",
+    "module": "is-number",
+    "files": {
+      "package.tgz": "7b75c1057198cf97696909a9bee176c9c5e9bcb5b03bf3ecef2f484defadd51e"
+    }
+  },
+  {
+    "name": "escape-string-regexp",
+    "version": "5.0.0",
+    "kind": "npm",
+    "module": "escape-string-regexp",
+    "files": {
+      "package.tgz": "c8b662afe8aa2b852ecc27d766e584a502f8351fbbd890611f2509bf083d28e6"
+    }
+  },
+  {
+    "name": "requests",
+    "version": "2.32.5",
+    "kind": "python",
+    "module": "requests",
+    "files": {
+      "requests-2.32.5-py3-none-any.whl": "2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6",
+      "idna-3.11-py3-none-any.whl": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+      "urllib3-2.6.3-py3-none-any.whl": "bf272323e553dfb2e87d9bfd225ca7b0f467b919d7bbd355436d3fd37cb0acd4",
+      "certifi-2026.1.4-py3-none-any.whl": "9943707519e4add1115f44c2bc244f782c0249876bf51b6599fee1ffbedd685c",
+      "charset_normalizer-3.4.4-py3-none-any.whl": "7a32c560861a02ff789ad905a2fe94e3f840803362c84fecf1851cb4cf3dc37f"
+    }
+  },
+  {
+    "name": "idna",
+    "version": "3.11",
+    "kind": "python",
+    "module": "idna",
+    "files": {
+      "idna-3.11-py3-none-any.whl": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+    }
+  },
+  {
+    "name": "packaging",
+    "version": "25.0",
+    "kind": "python",
+    "module": "packaging",
+    "files": {
+      "packaging-25.0-py3-none-any.whl": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+    }
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "kind": "python",
+    "module": "six",
+    "files": {
+      "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    }
+  },
+  {
+    "name": "attrs",
+    "version": "25.4.0",
+    "kind": "python",
+    "module": "attrs",
+    "files": {
+      "attrs-25.4.0-py3-none-any.whl": "adcf7e2a1fb3b36ac48d97835bb6d8ade15b8dcce26aba8bf1d14847b57a3373"
+    }
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "kind": "python",
+    "module": "dateutil",
+    "files": {
+      "python_dateutil-2.9.0.post0-py2.py3-none-any.whl": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+      "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    }
+  }
+]

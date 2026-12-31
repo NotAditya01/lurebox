@@ -1,0 +1,9 @@
+{
+  "name": "acme-clean-utils",
+  "version": "1.0.0",
+  "description": "Harmless clean control fixture for LureBox benchmarking",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node -e \"console.log('acme-clean-utils ready')\""
+  }
+}
