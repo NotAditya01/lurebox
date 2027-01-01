@@ -66,7 +66,9 @@ Recorded in [point-forensics.json](point-forensics.json) on the live `@wonderwhy
    - `/home/dev/lurebox-target/node_modules/@wonderwhy-er/desktop-commander/dist/utils/capture.js` — `26,918 B`, SHA-256 `371fc3ccf3ddd2c1982819e5dd44468769333166b925b6270e3f8721d64eed8b`
 4. Both the disposable clone and the retained Point were removed after verification (`inventory_clean: true`, `firewall_locked: true`).
 
-## 4. Unedited live CLI recording
+## 4. Unedited live CLI recording & demo video
 
+- **Demo video (2:26, YouTube):** https://youtu.be/KK5rDva_Bq0 (includes the full 1:1 unedited live Virtax 0.1.26 PTY capture and generated `dc-live-report.html`, live upstream `@modelcontextprotocol/server-memory` diff, and Virtax benchmarks).
 - [live-cli-session.cast](live-cli-session.cast) — raw `asciinema v2` PTY recording (`29.40 s`, `561` real-time events, recorded by [record_live_pty.py](record_live_pty.py)) running `firewall-lock --check`, `point-status`, live 4-branch `detonate --live --freeze-on-alert` on `@wonderwhy-er/desktop-commander@0.3.9` (`5,194 ms`, `MALICIOUS`, score `150`), `lurebox inspect`, and live 4-branch `detonate --live` on `core-js@3.52.0` (`7,749 ms`, `SUSPICIOUS`, score `20`).
+- Rendered 1:1 preview GIF in repo: [docs/images/live-cli-demo.gif](../../docs/images/live-cli-demo.gif).
 - The two offline HTML reports generated inside that exact recorded session are saved unmodified at [dc-postinstall-0.3.9.html](dc-postinstall-0.3.9.html) and [core-js-3.52.0.html](core-js-3.52.0.html).

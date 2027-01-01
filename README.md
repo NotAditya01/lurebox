@@ -2,6 +2,12 @@
 
 LureBox detonates untrusted npm packages, Python packages, scripts, and MCP server upgrades inside four parallel, air-gapped Virtax 0.1.26 microVMs forked from one warm developer workstation Point. Each branch gets its own copy-on-write disk, private network, and wildcard DNS/HTTP/TLS sinkhole, subtracts background `control` branch noise, and writes a zero-script offline HTML report.
 
+**[Watch the 2:26 demo video (YouTube)](https://youtu.be/KK5rDva_Bq0)** · [Raw `.cast` PTY recording](benchmarks/real-world-panel/live-cli-session.cast) · [Real-world panel & Virtax telemetry](benchmarks/real-world-panel/README.md)
+
+[![LureBox live 1:1 Virtax 0.1.26 CLI run on unmodified desktop-commander@0.3.9 and core-js@3.52.0 followed by the generated offline HTML report](docs/images/live-cli-demo.gif)](https://youtu.be/KK5rDva_Bq0)
+
+*1:1 real-time PTY capture on Virtax 0.1.26 (`mild-edge`, `29.40 s` CLI + generated `dc-live-report.html`, click to watch the full narrated 2:26 walkthrough on YouTube): `firewall-lock --check`, `point-status`, live 4-branch `detonate --live --freeze-on-alert` on unmodified `@wonderwhy-er/desktop-commander@0.3.9` (`5,194 ms`, `MALICIOUS`, `6` sinkholed outbound TLS handshakes), zero-boot `lurebox inspect`, and `core-js@3.52.0` (`7,749 ms`, `SUSPICIOUS`, `/tmp/core-js-banners`).*
+
 ## Real-world detections on public MCP servers & npm packages
 
 We ran LureBox live on Virtax 0.1.26 against **eight unmodified public upstream packages and MCP servers** (no synthetic target code; upstream hashes in [pins.sha256](benchmarks/real-world-panel/pins.sha256)):
