@@ -1,0 +1,327 @@
+{
+    "status":  "matched",
+    "pairs":  [
+                  {
+                      "pair":  1,
+                      "order":  [
+                                    "cold",
+                                    "point"
+                                ],
+                      "arms":  {
+                                   "cold":  {
+                                                "setup_ms":  6378.79999300003,
+                                                "evidence":  {
+                                                                 "returncode":  0,
+                                                                 "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                 "valid":  true,
+                                                                 "cpus":  2,
+                                                                 "mem_total_kib":  986220,
+                                                                 "node":  "v24.24.0",
+                                                                 "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                 "graph_matches":  true
+                                                             },
+                                                "execution_ms":  385.5664730000399,
+                                                "cleanup_ms":  348.76307399997586,
+                                                "total_ms":  7113.172724000037
+                                            },
+                                   "point":  {
+                                                 "setup_ms":  264.25614400000086,
+                                                 "evidence":  {
+                                                                  "returncode":  0,
+                                                                  "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                  "valid":  true,
+                                                                  "cpus":  2,
+                                                                  "mem_total_kib":  986220,
+                                                                  "node":  "v24.24.0",
+                                                                  "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                  "graph_matches":  true
+                                                              },
+                                                 "execution_ms":  1175.8040050000318,
+                                                 "cleanup_ms":  277.8752579999946,
+                                                 "total_ms":  1717.9805949999718
+                                             }
+                               },
+                      "evidence_equal":  true,
+                      "valid":  true,
+                      "cold_minus_point_ms":  {
+                                                  "setup_ms":  6114.543849000029,
+                                                  "execution_ms":  -790.2375319999919,
+                                                  "cleanup_ms":  70.88781599998129,
+                                                  "total_ms":  5395.1921290000655
+                                              },
+                      "mem_total_delta_kib":  0,
+                      "valid_with_memory_tolerance":  true
+                  },
+                  {
+                      "pair":  2,
+                      "order":  [
+                                    "point",
+                                    "cold"
+                                ],
+                      "arms":  {
+                                   "point":  {
+                                                 "setup_ms":  237.90198400001827,
+                                                 "evidence":  {
+                                                                  "returncode":  0,
+                                                                  "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                  "valid":  true,
+                                                                  "cpus":  2,
+                                                                  "mem_total_kib":  986220,
+                                                                  "node":  "v24.24.0",
+                                                                  "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                  "graph_matches":  true
+                                                              },
+                                                 "execution_ms":  1145.9760879999976,
+                                                 "cleanup_ms":  304.8139599999331,
+                                                 "total_ms":  1688.7379099999862
+                                             },
+                                   "cold":  {
+                                                "setup_ms":  6309.525710999992,
+                                                "evidence":  {
+                                                                 "returncode":  0,
+                                                                 "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                 "valid":  true,
+                                                                 "cpus":  2,
+                                                                 "mem_total_kib":  986220,
+                                                                 "node":  "v24.24.0",
+                                                                 "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                 "graph_matches":  true
+                                                             },
+                                                "execution_ms":  436.72862100004295,
+                                                "cleanup_ms":  323.94392799994876,
+                                                "total_ms":  7070.245791999923
+                                            }
+                               },
+                      "evidence_equal":  true,
+                      "valid":  true,
+                      "cold_minus_point_ms":  {
+                                                  "setup_ms":  6071.623726999974,
+                                                  "execution_ms":  -709.2474669999547,
+                                                  "cleanup_ms":  19.12996800001565,
+                                                  "total_ms":  5381.507881999937
+                                              },
+                      "mem_total_delta_kib":  0,
+                      "valid_with_memory_tolerance":  true
+                  },
+                  {
+                      "pair":  3,
+                      "order":  [
+                                    "cold",
+                                    "point"
+                                ],
+                      "arms":  {
+                                   "cold":  {
+                                                "setup_ms":  6243.264863000036,
+                                                "evidence":  {
+                                                                 "returncode":  0,
+                                                                 "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                 "valid":  true,
+                                                                 "cpus":  2,
+                                                                 "mem_total_kib":  986220,
+                                                                 "node":  "v24.24.0",
+                                                                 "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                 "graph_matches":  true
+                                                             },
+                                                "execution_ms":  360.43021400007547,
+                                                "cleanup_ms":  314.6353889999318,
+                                                "total_ms":  6918.379389000052
+                                            },
+                                   "point":  {
+                                                 "setup_ms":  261.3886739999316,
+                                                 "evidence":  {
+                                                                  "returncode":  0,
+                                                                  "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                  "valid":  true,
+                                                                  "cpus":  2,
+                                                                  "mem_total_kib":  986220,
+                                                                  "node":  "v24.24.0",
+                                                                  "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                  "graph_matches":  true
+                                                              },
+                                                 "execution_ms":  1193.2128619999958,
+                                                 "cleanup_ms":  312.0689200000015,
+                                                 "total_ms":  1766.7136620000292
+                                             }
+                               },
+                      "evidence_equal":  true,
+                      "valid":  true,
+                      "cold_minus_point_ms":  {
+                                                  "setup_ms":  5981.876189000104,
+                                                  "execution_ms":  -832.7826479999203,
+                                                  "cleanup_ms":  2.5664689999302936,
+                                                  "total_ms":  5151.665727000022
+                                              },
+                      "mem_total_delta_kib":  0,
+                      "valid_with_memory_tolerance":  true
+                  },
+                  {
+                      "pair":  4,
+                      "order":  [
+                                    "point",
+                                    "cold"
+                                ],
+                      "arms":  {
+                                   "point":  {
+                                                 "setup_ms":  278.7066109999614,
+                                                 "evidence":  {
+                                                                  "returncode":  0,
+                                                                  "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                  "valid":  true,
+                                                                  "cpus":  2,
+                                                                  "mem_total_kib":  986220,
+                                                                  "node":  "v24.24.0",
+                                                                  "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                  "graph_matches":  true
+                                                              },
+                                                 "execution_ms":  1148.3036500000026,
+                                                 "cleanup_ms":  294.55901899996206,
+                                                 "total_ms":  1721.6429999999718
+                                             },
+                                   "cold":  {
+                                                "setup_ms":  6313.185306999912,
+                                                "evidence":  {
+                                                                 "returncode":  0,
+                                                                 "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                 "valid":  true,
+                                                                 "cpus":  2,
+                                                                 "mem_total_kib":  986220,
+                                                                 "node":  "v24.24.0",
+                                                                 "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                 "graph_matches":  true
+                                                             },
+                                                "execution_ms":  371.01800899995396,
+                                                "cleanup_ms":  366.5162849999888,
+                                                "total_ms":  7050.765311000077
+                                            }
+                               },
+                      "evidence_equal":  true,
+                      "valid":  true,
+                      "cold_minus_point_ms":  {
+                                                  "setup_ms":  6034.478695999951,
+                                                  "execution_ms":  -777.2856410000486,
+                                                  "cleanup_ms":  71.95726600002672,
+                                                  "total_ms":  5329.122311000106
+                                              },
+                      "mem_total_delta_kib":  0,
+                      "valid_with_memory_tolerance":  true
+                  },
+                  {
+                      "pair":  5,
+                      "order":  [
+                                    "cold",
+                                    "point"
+                                ],
+                      "arms":  {
+                                   "cold":  {
+                                                "setup_ms":  6393.35230800009,
+                                                "evidence":  {
+                                                                 "returncode":  0,
+                                                                 "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                 "valid":  true,
+                                                                 "cpus":  2,
+                                                                 "mem_total_kib":  986220,
+                                                                 "node":  "v24.24.0",
+                                                                 "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                 "graph_matches":  true
+                                                             },
+                                                "execution_ms":  345.7520760000534,
+                                                "cleanup_ms":  334.89489499993397,
+                                                "total_ms":  7074.0451469999925
+                                            },
+                                   "point":  {
+                                                 "setup_ms":  308.52802399999746,
+                                                 "evidence":  {
+                                                                  "returncode":  0,
+                                                                  "result_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+                                                                  "valid":  true,
+                                                                  "cpus":  2,
+                                                                  "mem_total_kib":  986220,
+                                                                  "node":  "v24.24.0",
+                                                                  "graph_sha256":  "41de65e589075d1b2f713f9f1dd014cbfb0f86379ff899d44089c446387e9625",
+                                                                  "graph_matches":  true
+                                                              },
+                                                 "execution_ms":  1273.902999000029,
+                                                 "cleanup_ms":  308.0915669999058,
+                                                 "total_ms":  1890.5709520000755
+                                             }
+                               },
+                      "evidence_equal":  true,
+                      "valid":  true,
+                      "cold_minus_point_ms":  {
+                                                  "setup_ms":  6084.824284000092,
+                                                  "execution_ms":  -928.1509229999756,
+                                                  "cleanup_ms":  26.80332800002816,
+                                                  "total_ms":  5183.474194999917
+                                              },
+                      "mem_total_delta_kib":  0,
+                      "valid_with_memory_tolerance":  true
+                  }
+              ],
+    "pairs_requested":  5,
+    "expected_response_sha256":  "b173f3cba8556f700c230ecacf82ab6c23ec3c6194078decd555bd4abaf6e7eb",
+    "package_payload_bytes":  66361159,
+    "case":  "Official MCP server-memory 2.2.4, repeat create_relations with a preseeded duplicate.",
+    "scope":  "Single guest, no LureBox four-branch monitors in the timed comparison.",
+    "method":  {
+                   "setup":  "Network, disk and guest ready. Cold additionally uploads and extracts the pinned package and stages the helper.",
+                   "capture":  "One-time prepared Point capture after the same cold setup. Build and capture reported separately.",
+                   "execution":  "Named MCP probe plus graph readback and CPU, memory and Node version verification.",
+                   "cleanup":  "Remove each guest, private disk and network, then the temporary Point."
+               },
+    "point_build":  {
+                        "setup_ms":  6314.446507000071,
+                        "capture_ms":  378.44540000003235,
+                        "cleanup_ms":  313.12115799994444,
+                        "total_ms":  7006.065254000077
+                    },
+    "point_removal_ms":  5.0706150000223715,
+    "inventory_clean":  true,
+    "firewall_locked_after":  true,
+    "summary":  {
+                    "cold":  {
+                                 "setup_ms":  {
+                                                  "min":  6243.264863000036,
+                                                  "median":  6313.185306999912,
+                                                  "max":  6393.35230800009
+                                              },
+                                 "execution_ms":  {
+                                                      "min":  345.7520760000534,
+                                                      "median":  371.01800899995396,
+                                                      "max":  436.72862100004295
+                                                  },
+                                 "cleanup_ms":  {
+                                                    "min":  314.6353889999318,
+                                                    "median":  334.89489499993397,
+                                                    "max":  366.5162849999888
+                                                },
+                                 "total_ms":  {
+                                                  "min":  6918.379389000052,
+                                                  "median":  7070.245791999923,
+                                                  "max":  7113.172724000037
+                                              }
+                             },
+                    "point":  {
+                                  "setup_ms":  {
+                                                   "min":  237.90198400001827,
+                                                   "median":  264.25614400000086,
+                                                   "max":  308.52802399999746
+                                               },
+                                  "execution_ms":  {
+                                                       "min":  1145.9760879999976,
+                                                       "median":  1175.8040050000318,
+                                                       "max":  1273.902999000029
+                                                   },
+                                  "cleanup_ms":  {
+                                                     "min":  277.8752579999946,
+                                                     "median":  304.8139599999331,
+                                                     "max":  312.0689200000015
+                                                 },
+                                  "total_ms":  {
+                                                   "min":  1688.7379099999862,
+                                                   "median":  1721.6429999999718,
+                                                   "max":  1890.5709520000755
+                                               }
+                              }
+                },
+    "mem_total_tolerance_kib":  64
+}

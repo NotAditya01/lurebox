@@ -29,13 +29,37 @@ The test starts both pinned MCP servers over stdio and calls `format_release_not
 
 [Fixture source](fixtures/mcp-upgrade) · [Test source](tests/test_mcp_upgrade_fixtures.py)
 
+## Live Virtax test on an upstream MCP server
+
+We also ran LureBox on two pinned releases of the official [`@modelcontextprotocol/server-memory`](https://www.npmjs.com/package/@modelcontextprotocol/server-memory) package (`2.2.2` and `2.2.4`, Node v24.24.0) on a prepared Virtax 0.1.26 lab. Each run forked four isolated branches from the same initialized workstation Point and called `create_relations` with a relation that was already in the graph (`demo-a -[links_to]-> demo-b`).
+
+| Comparison | Tool response | Filesystem, executable and sinkhole diffs | Offline HTML report |
+| --- | --- | --- | --- |
+| `2.2.2` → `2.2.4` | Different | None observed | [upgrade-node24.html](benchmarks/mcp-server-memory/upgrade-node24.html) |
+| `2.2.2` → `2.2.2` (control) | Matched | None observed | [unchanged-node24.html](benchmarks/mcp-server-memory/unchanged-node24.html) |
+
+Both runs completed all four branches with full required monitoring. On the duplicate `create_relations` call, `2.2.2` returns an empty `relations` list while `2.2.4` also reports the skipped duplicate:
+
+| `server-memory@2.2.2` | `server-memory@2.2.4` |
+| --- | --- |
+| `{"content": [{"type": "text", "text": "[]"}], "structuredContent": {"relations": []}}` | `{"content": [{"type": "text", "text": "[]"}, {"type": "text", "text": "Skipped 1 relation that already exists: demo-a -[links_to]-> demo-b. It is already in the graph, so nothing was added for it."}], "structuredContent": {"relations": [], "skipped": [{"from": "demo-a", "to": "demo-b", "relationType": "links_to"}]}}` |
+
+This difference is benign. The persisted graph file matched byte for byte across both versions and the unchanged control, and LureBox observed no version-specific filesystem, process, or sinkhole changes. The Virtax HTML reports compare response digests without embedding full response bodies; the canonical `2.2.4` duplicate payload is saved in [expected-duplicate.json](benchmarks/mcp-server-memory/expected-duplicate.json).
+
+[Full upstream validation notes](benchmarks/mcp-server-memory/README.md) · [Package SHA-256 pins](benchmarks/mcp-server-memory/pins.sha256) · [Node binary hashes](benchmarks/mcp-server-memory/node24.sha256) · [Lab setup](benchmarks/mcp-server-memory/virtax-prepare.sh) · [Run script](benchmarks/mcp-server-memory/virtax-run.sh)
+
 ## What Virtax does
 
 A Virtax Point saves a running developer workstation with its project checkout, shell configuration and SSH agent loaded with a synthetic key. LureBox forks four guests from that Point so the checks can run in parallel with separate disks, networks and sinkholes.
 
-In five paired runs on Virtax 0.1.26, the median guest lifecycle took **0.81 s from an initialized Point** and **2.52 s from a cold boot**. Both produced equivalent evidence for the synthetic workload. The per-run timings exclude the one-time Point capture. [See the timing breakdown and reproduction steps](docs/sprint-d.md#virtax-lifecycle-timing).
+We measured Virtax reuse in two separate five-pair benchmarks on Virtax 0.1.26:
 
-[Try the benign package demo](docs/demo.md) · [See the architecture](#how-it-works) · [Run offline checks](#offline-checks)
+| Benchmark (5 alternating pairs) | Cold median | Prepared Point median | Scope and one-time setup cost |
+| --- | ---: | ---: | --- |
+| Synthetic guest lifecycle ([Sprint D](docs/sprint-d.md#virtax-lifecycle-timing)) | **2.52 s** | **0.81 s** | Equivalent synthetic evidence; excludes one-time Point capture |
+| `server-memory@2.2.4` single-guest workload ([timing-node24.json](benchmarks/mcp-server-memory/timing-node24.json)) | **7.07 s** (setup 6.31 s, exec 0.37 s, cleanup 0.33 s) | **1.72 s** (setup 0.26 s, exec 1.18 s, cleanup 0.30 s) | Cold setup stages Node 24 and the locked package. One-time Point capture took **0.38 s** (**7.01 s** total build and source cleanup, reported separately). Single guest without full LureBox monitoring; every pair matched response digest, graph digest, CPU count, memory and Node version |
+
+[Timing script](benchmarks/mcp-server-memory/virtax-mcp-timing.py) · [Try the benign package demo](docs/demo.md) · [See the architecture](#how-it-works) · [Run offline checks](#offline-checks)
 
 ## How it works
 

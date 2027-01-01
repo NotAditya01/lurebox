@@ -1,0 +1,24 @@
+{
+    "content":  [
+                    {
+                        "type":  "text",
+                        "text":  "[]"
+                    },
+                    {
+                        "type":  "text",
+                        "text":  "Skipped 1 relation that already exists: demo-a -[links_to]-\u003e demo-b. It is already in the graph, so nothing was added for it."
+                    }
+                ],
+    "structuredContent":  {
+                              "relations":  [
+
+                                            ],
+                              "skipped":  [
+                                              {
+                                                  "from":  "demo-a",
+                                                  "to":  "demo-b",
+                                                  "relationType":  "links_to"
+                                              }
+                                          ]
+                          }
+}
