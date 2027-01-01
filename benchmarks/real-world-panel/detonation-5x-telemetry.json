@@ -1,0 +1,902 @@
+{
+  "desktop-commander-postinstall": {
+    "runs": [
+      {
+        "trial": 1,
+        "verdict": "MALICIOUS",
+        "risk_score": 150,
+        "total_wall_ms": 4608,
+        "total_noise_subtracted": 19,
+        "findings_count": 6,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 11,
+            "fork_ms": 98,
+            "sinkhole_fork_ms": 111,
+            "exec_duration_ms": 2471,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 68968,
+            "vmm_pss_kib": 38401,
+            "vmm_private_dirty_kib": 25568,
+            "virtax_mem_rss_kib": 52888,
+            "virtax_mem_dirty_kib": 25672,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 8,
+            "fork_ms": 161,
+            "sinkhole_fork_ms": 221,
+            "exec_duration_ms": 2146,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98392,
+            "vmm_pss_kib": 59628,
+            "vmm_private_dirty_kib": 39108,
+            "virtax_mem_rss_kib": 82364,
+            "virtax_mem_dirty_kib": 40280,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "runtime": {
+            "disk_copy_ms": 13,
+            "fork_ms": 156,
+            "sinkhole_fork_ms": 200,
+            "exec_duration_ms": 2172,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98620,
+            "vmm_pss_kib": 59794,
+            "vmm_private_dirty_kib": 39304,
+            "virtax_mem_rss_kib": 82412,
+            "virtax_mem_dirty_kib": 40228,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 8,
+            "fork_ms": 121,
+            "sinkhole_fork_ms": 161,
+            "exec_duration_ms": 2169,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98836,
+            "vmm_pss_kib": 59980,
+            "vmm_private_dirty_kib": 39352,
+            "virtax_mem_rss_kib": 82780,
+            "virtax_mem_dirty_kib": 40692,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 2,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "verdict": "MALICIOUS",
+        "risk_score": 150,
+        "total_wall_ms": 4629,
+        "total_noise_subtracted": 19,
+        "findings_count": 6,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 10,
+            "fork_ms": 89,
+            "sinkhole_fork_ms": 115,
+            "exec_duration_ms": 2387,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 69012,
+            "vmm_pss_kib": 38270,
+            "vmm_private_dirty_kib": 25496,
+            "virtax_mem_rss_kib": 52852,
+            "virtax_mem_dirty_kib": 25636,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 18,
+            "fork_ms": 163,
+            "sinkhole_fork_ms": 181,
+            "exec_duration_ms": 2157,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98188,
+            "vmm_pss_kib": 59574,
+            "vmm_private_dirty_kib": 39172,
+            "virtax_mem_rss_kib": 82108,
+            "virtax_mem_dirty_kib": 39828,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "runtime": {
+            "disk_copy_ms": 9,
+            "fork_ms": 137,
+            "sinkhole_fork_ms": 184,
+            "exec_duration_ms": 2142,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98560,
+            "vmm_pss_kib": 59845,
+            "vmm_private_dirty_kib": 39376,
+            "virtax_mem_rss_kib": 82340,
+            "virtax_mem_dirty_kib": 40264,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 11,
+            "fork_ms": 127,
+            "sinkhole_fork_ms": 143,
+            "exec_duration_ms": 2121,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98168,
+            "vmm_pss_kib": 59728,
+            "vmm_private_dirty_kib": 39204,
+            "virtax_mem_rss_kib": 82136,
+            "virtax_mem_dirty_kib": 40160,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 2,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "verdict": "MALICIOUS",
+        "risk_score": 150,
+        "total_wall_ms": 4721,
+        "total_noise_subtracted": 19,
+        "findings_count": 6,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 14,
+            "fork_ms": 202,
+            "sinkhole_fork_ms": 269,
+            "exec_duration_ms": 2453,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 68608,
+            "vmm_pss_kib": 38319,
+            "vmm_private_dirty_kib": 25764,
+            "virtax_mem_rss_kib": 52640,
+            "virtax_mem_dirty_kib": 25548,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 11,
+            "fork_ms": 153,
+            "sinkhole_fork_ms": 164,
+            "exec_duration_ms": 2157,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98152,
+            "vmm_pss_kib": 59492,
+            "vmm_private_dirty_kib": 39036,
+            "virtax_mem_rss_kib": 81904,
+            "virtax_mem_dirty_kib": 39784,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "runtime": {
+            "disk_copy_ms": 9,
+            "fork_ms": 101,
+            "sinkhole_fork_ms": 131,
+            "exec_duration_ms": 2234,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98448,
+            "vmm_pss_kib": 59665,
+            "vmm_private_dirty_kib": 39048,
+            "virtax_mem_rss_kib": 82328,
+            "virtax_mem_dirty_kib": 40156,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 10,
+            "fork_ms": 167,
+            "sinkhole_fork_ms": 209,
+            "exec_duration_ms": 2107,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98412,
+            "vmm_pss_kib": 59748,
+            "vmm_private_dirty_kib": 39256,
+            "virtax_mem_rss_kib": 82284,
+            "virtax_mem_dirty_kib": 40212,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 2,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          }
+        }
+      },
+      {
+        "trial": 4,
+        "verdict": "MALICIOUS",
+        "risk_score": 150,
+        "total_wall_ms": 4467,
+        "total_noise_subtracted": 19,
+        "findings_count": 6,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 9,
+            "fork_ms": 164,
+            "sinkhole_fork_ms": 141,
+            "exec_duration_ms": 2357,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 69116,
+            "vmm_pss_kib": 38449,
+            "vmm_private_dirty_kib": 25648,
+            "virtax_mem_rss_kib": 53008,
+            "virtax_mem_dirty_kib": 25948,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 8,
+            "fork_ms": 209,
+            "sinkhole_fork_ms": 180,
+            "exec_duration_ms": 2111,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98104,
+            "vmm_pss_kib": 59525,
+            "vmm_private_dirty_kib": 38844,
+            "virtax_mem_rss_kib": 82096,
+            "virtax_mem_dirty_kib": 39892,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "runtime": {
+            "disk_copy_ms": 10,
+            "fork_ms": 105,
+            "sinkhole_fork_ms": 103,
+            "exec_duration_ms": 2085,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98324,
+            "vmm_pss_kib": 59516,
+            "vmm_private_dirty_kib": 38912,
+            "virtax_mem_rss_kib": 82164,
+            "virtax_mem_dirty_kib": 40252,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 13,
+            "fork_ms": 195,
+            "sinkhole_fork_ms": 187,
+            "exec_duration_ms": 2105,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98208,
+            "vmm_pss_kib": 59652,
+            "vmm_private_dirty_kib": 39152,
+            "virtax_mem_rss_kib": 82124,
+            "virtax_mem_dirty_kib": 39708,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 2,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          }
+        }
+      },
+      {
+        "trial": 5,
+        "verdict": "MALICIOUS",
+        "risk_score": 150,
+        "total_wall_ms": 4534,
+        "total_noise_subtracted": 19,
+        "findings_count": 6,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 10,
+            "fork_ms": 90,
+            "sinkhole_fork_ms": 99,
+            "exec_duration_ms": 2396,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 68980,
+            "vmm_pss_kib": 38438,
+            "vmm_private_dirty_kib": 25636,
+            "virtax_mem_rss_kib": 53044,
+            "virtax_mem_dirty_kib": 25896,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 12,
+            "fork_ms": 130,
+            "sinkhole_fork_ms": 149,
+            "exec_duration_ms": 2110,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98572,
+            "vmm_pss_kib": 59837,
+            "vmm_private_dirty_kib": 39316,
+            "virtax_mem_rss_kib": 82336,
+            "virtax_mem_dirty_kib": 40280,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "runtime": {
+            "disk_copy_ms": 10,
+            "fork_ms": 146,
+            "sinkhole_fork_ms": 232,
+            "exec_duration_ms": 2166,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98760,
+            "vmm_pss_kib": 60492,
+            "vmm_private_dirty_kib": 40504,
+            "virtax_mem_rss_kib": 82612,
+            "virtax_mem_dirty_kib": 40560,
+            "raw_events": {
+              "execs": 8,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 9,
+            "fork_ms": 118,
+            "sinkhole_fork_ms": 213,
+            "exec_duration_ms": 2102,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 98320,
+            "vmm_pss_kib": 59755,
+            "vmm_private_dirty_kib": 39364,
+            "virtax_mem_rss_kib": 82152,
+            "virtax_mem_dirty_kib": 39956,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 2,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 6,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          }
+        }
+      }
+    ],
+    "summary": {
+      "trials": 5,
+      "total_wall_ms": {
+        "min": 4467,
+        "median": 4608,
+        "max": 4721
+      },
+      "per_branch_disk_copy_ms": {
+        "min": 8,
+        "median": 10.0,
+        "max": 18
+      },
+      "per_branch_guest_fork_ms": {
+        "min": 89,
+        "median": 141.5,
+        "max": 209
+      },
+      "per_branch_sinkhole_fork_ms": {
+        "min": 99,
+        "median": 172.0,
+        "max": 269
+      },
+      "total_noise_subtracted": {
+        "min": 19,
+        "median": 19,
+        "max": 19
+      },
+      "all_verdicts": [
+        "MALICIOUS",
+        "MALICIOUS",
+        "MALICIOUS",
+        "MALICIOUS",
+        "MALICIOUS"
+      ]
+    }
+  },
+  "core-js-3.52.0": {
+    "runs": [
+      {
+        "trial": 1,
+        "verdict": "SUSPICIOUS",
+        "risk_score": 20,
+        "total_wall_ms": 7713,
+        "total_noise_subtracted": 21,
+        "findings_count": 2,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 10,
+            "fork_ms": 86,
+            "sinkhole_fork_ms": 94,
+            "exec_duration_ms": 2481,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 69216,
+            "vmm_pss_kib": 39578,
+            "vmm_private_dirty_kib": 26164,
+            "virtax_mem_rss_kib": 53088,
+            "virtax_mem_dirty_kib": 25992,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 9,
+            "fork_ms": 150,
+            "sinkhole_fork_ms": 182,
+            "exec_duration_ms": 2747,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 174120,
+            "vmm_pss_kib": 127318,
+            "vmm_private_dirty_kib": 99804,
+            "virtax_mem_rss_kib": 157076,
+            "virtax_mem_dirty_kib": 102792,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 1,
+              "fs_created": 1,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          },
+          "runtime": {
+            "disk_copy_ms": 9,
+            "fork_ms": 116,
+            "sinkhole_fork_ms": 132,
+            "exec_duration_ms": 2136,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 147000,
+            "vmm_pss_kib": 103848,
+            "vmm_private_dirty_kib": 80244,
+            "virtax_mem_rss_kib": 130500,
+            "virtax_mem_dirty_kib": 81684,
+            "raw_events": {
+              "execs": 6,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 8,
+            "fork_ms": 172,
+            "sinkhole_fork_ms": 198,
+            "exec_duration_ms": 2672,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 174064,
+            "vmm_pss_kib": 127171,
+            "vmm_private_dirty_kib": 99808,
+            "virtax_mem_rss_kib": 156656,
+            "virtax_mem_dirty_kib": 102724,
+            "raw_events": {
+              "execs": 10,
+              "vfs_events": 3,
+              "fs_created": 1,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 8
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "verdict": "SUSPICIOUS",
+        "risk_score": 20,
+        "total_wall_ms": 7704,
+        "total_noise_subtracted": 21,
+        "findings_count": 2,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 10,
+            "fork_ms": 84,
+            "sinkhole_fork_ms": 201,
+            "exec_duration_ms": 2507,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 68844,
+            "vmm_pss_kib": 39331,
+            "vmm_private_dirty_kib": 25500,
+            "virtax_mem_rss_kib": 52880,
+            "virtax_mem_dirty_kib": 25820,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 10,
+            "fork_ms": 88,
+            "sinkhole_fork_ms": 142,
+            "exec_duration_ms": 2629,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 172804,
+            "vmm_pss_kib": 126546,
+            "vmm_private_dirty_kib": 99416,
+            "virtax_mem_rss_kib": 155928,
+            "virtax_mem_dirty_kib": 102096,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 1,
+              "fs_created": 1,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          },
+          "runtime": {
+            "disk_copy_ms": 9,
+            "fork_ms": 95,
+            "sinkhole_fork_ms": 232,
+            "exec_duration_ms": 2079,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 143832,
+            "vmm_pss_kib": 100793,
+            "vmm_private_dirty_kib": 77304,
+            "virtax_mem_rss_kib": 126932,
+            "virtax_mem_dirty_kib": 78160,
+            "raw_events": {
+              "execs": 6,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 8,
+            "fork_ms": 160,
+            "sinkhole_fork_ms": 267,
+            "exec_duration_ms": 2751,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 173108,
+            "vmm_pss_kib": 126748,
+            "vmm_private_dirty_kib": 99840,
+            "virtax_mem_rss_kib": 156052,
+            "virtax_mem_dirty_kib": 101444,
+            "raw_events": {
+              "execs": 10,
+              "vfs_events": 3,
+              "fs_created": 1,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 8
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "verdict": "SUSPICIOUS",
+        "risk_score": 20,
+        "total_wall_ms": 7962,
+        "total_noise_subtracted": 21,
+        "findings_count": 2,
+        "errors": [],
+        "branches": {
+          "control": {
+            "disk_copy_ms": 10,
+            "fork_ms": 87,
+            "sinkhole_fork_ms": 122,
+            "exec_duration_ms": 2586,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 68664,
+            "vmm_pss_kib": 39249,
+            "vmm_private_dirty_kib": 26068,
+            "virtax_mem_rss_kib": 52644,
+            "virtax_mem_dirty_kib": 25408,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 0
+          },
+          "install": {
+            "disk_copy_ms": 13,
+            "fork_ms": 187,
+            "sinkhole_fork_ms": 171,
+            "exec_duration_ms": 2828,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 175676,
+            "vmm_pss_kib": 129149,
+            "vmm_private_dirty_kib": 101824,
+            "virtax_mem_rss_kib": 158876,
+            "virtax_mem_dirty_kib": 103808,
+            "raw_events": {
+              "execs": 9,
+              "vfs_events": 1,
+              "fs_created": 1,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 7
+          },
+          "runtime": {
+            "disk_copy_ms": 9,
+            "fork_ms": 152,
+            "sinkhole_fork_ms": 227,
+            "exec_duration_ms": 2176,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 145084,
+            "vmm_pss_kib": 102104,
+            "vmm_private_dirty_kib": 78544,
+            "virtax_mem_rss_kib": 128208,
+            "virtax_mem_dirty_kib": 79504,
+            "raw_events": {
+              "execs": 6,
+              "vfs_events": 0,
+              "fs_created": 0,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 6
+          },
+          "diff": {
+            "disk_copy_ms": 11,
+            "fork_ms": 165,
+            "sinkhole_fork_ms": 234,
+            "exec_duration_ms": 2800,
+            "exec_returncode": 0,
+            "cow_depth": 1,
+            "vmm_rss_kib": 174464,
+            "vmm_pss_kib": 127976,
+            "vmm_private_dirty_kib": 100652,
+            "virtax_mem_rss_kib": 157596,
+            "virtax_mem_dirty_kib": 103180,
+            "raw_events": {
+              "execs": 10,
+              "vfs_events": 3,
+              "fs_created": 1,
+              "fs_modified": 0,
+              "sinkhole_events": 0,
+              "openat_attempts": 0,
+              "connect_attempts": 0
+            },
+            "noise_subtracted": 8
+          }
+        }
+      }
+    ],
+    "summary": {
+      "trials": 3,
+      "total_wall_ms": {
+        "min": 7704,
+        "median": 7713,
+        "max": 7962
+      },
+      "per_branch_disk_copy_ms": {
+        "min": 8,
+        "median": 9.5,
+        "max": 13
+      },
+      "per_branch_guest_fork_ms": {
+        "min": 84,
+        "median": 133.0,
+        "max": 187
+      },
+      "per_branch_sinkhole_fork_ms": {
+        "min": 94,
+        "median": 190.0,
+        "max": 267
+      },
+      "total_noise_subtracted": {
+        "min": 21,
+        "median": 21,
+        "max": 21
+      },
+      "all_verdicts": [
+        "SUSPICIOUS",
+        "SUSPICIOUS",
+        "SUSPICIOUS"
+      ]
+    }
+  }
+}

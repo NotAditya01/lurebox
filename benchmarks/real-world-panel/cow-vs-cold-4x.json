@@ -1,0 +1,707 @@
+{
+  "pairs": [
+    {
+      "pair": 1,
+      "order": [
+        "cow",
+        "cold"
+      ],
+      "arms": {
+        "cow": {
+          "arm": "cow",
+          "setup_wall_ms": 425.47,
+          "cleanup_wall_ms": 1045.49,
+          "mem_available_delta_kib": 237904,
+          "virtax_disk_delta_bytes": 671172675,
+          "sum_vmm_rss_kib": 111480,
+          "sum_vmm_pss_kib": 45811,
+          "sum_vmm_private_dirty_kib": 27420,
+          "sum_virtax_mem_rss_kib": 48356,
+          "sum_virtax_mem_dirty_kib": 20196,
+          "guests": [
+            {
+              "idx": 0,
+              "machine_id": "mch_deeac103949ba6c4b856",
+              "copy_ms": 9,
+              "boot_ms": 135,
+              "ready_exec_ms": 174
+            },
+            {
+              "idx": 1,
+              "machine_id": "mch_4873f8e35f9007a68ceb",
+              "copy_ms": 7,
+              "boot_ms": 219,
+              "ready_exec_ms": 190
+            },
+            {
+              "idx": 2,
+              "machine_id": "mch_71e9190dd824f5673f5e",
+              "copy_ms": 8,
+              "boot_ms": 189,
+              "ready_exec_ms": 183
+            },
+            {
+              "idx": 3,
+              "machine_id": "mch_7e0074c376601095f0fc",
+              "copy_ms": 8,
+              "boot_ms": 102,
+              "ready_exec_ms": 153
+            }
+          ],
+          "telemetry": [
+            {
+              "machine_id": "mch_deeac103949ba6c4b856",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_deeac103949ba6c4b856.18f6a766feb1cfe5",
+              "tap": "virtax-xca63a00",
+              "vmm_pid": 22671,
+              "vmm_rss_kib": 27848,
+              "vmm_pss_kib": 11415,
+              "vmm_pss_dirty_kib": 6888,
+              "vmm_private_dirty_kib": 6816,
+              "virtax_mem_rss_kib": 12060,
+              "virtax_mem_dirty_kib": 5060
+            },
+            {
+              "machine_id": "mch_4873f8e35f9007a68ceb",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_4873f8e35f9007a68ceb.18f6a766feb970a4",
+              "tap": "virtax-x0933dbd",
+              "vmm_pid": 23363,
+              "vmm_rss_kib": 27900,
+              "vmm_pss_kib": 11462,
+              "vmm_pss_dirty_kib": 6910,
+              "vmm_private_dirty_kib": 6832,
+              "virtax_mem_rss_kib": 12040,
+              "virtax_mem_dirty_kib": 5004
+            },
+            {
+              "machine_id": "mch_71e9190dd824f5673f5e",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_71e9190dd824f5673f5e.18f6a766feb8ff1d",
+              "tap": "virtax-x4cb6f77",
+              "vmm_pid": 23343,
+              "vmm_rss_kib": 27684,
+              "vmm_pss_kib": 11366,
+              "vmm_pss_dirty_kib": 6888,
+              "vmm_private_dirty_kib": 6816,
+              "virtax_mem_rss_kib": 12056,
+              "virtax_mem_dirty_kib": 5000
+            },
+            {
+              "machine_id": "mch_7e0074c376601095f0fc",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_7e0074c376601095f0fc.18f6a766feb1a89d",
+              "tap": "virtax-x5c7f633",
+              "vmm_pid": 22762,
+              "vmm_rss_kib": 28048,
+              "vmm_pss_kib": 11568,
+              "vmm_pss_dirty_kib": 7032,
+              "vmm_private_dirty_kib": 6956,
+              "virtax_mem_rss_kib": 12200,
+              "virtax_mem_dirty_kib": 5132
+            }
+          ]
+        },
+        "cold": {
+          "arm": "cold",
+          "setup_wall_ms": 3564.03,
+          "cleanup_wall_ms": 1104.26,
+          "mem_available_delta_kib": 518400,
+          "virtax_disk_delta_bytes": 738290901,
+          "sum_vmm_rss_kib": 571036,
+          "sum_vmm_pss_kib": 513145,
+          "sum_vmm_private_dirty_kib": 494436,
+          "sum_virtax_mem_rss_kib": 499308,
+          "sum_virtax_mem_dirty_kib": 497696,
+          "guests": [
+            {
+              "idx": 0,
+              "machine_id": "mch_914d8fcd5d416c3576fb",
+              "copy_ms": 7,
+              "boot_ms": 3337,
+              "ready_exec_ms": 17
+            },
+            {
+              "idx": 1,
+              "machine_id": "mch_d1c78dbe707e9c5cb86f",
+              "copy_ms": 9,
+              "boot_ms": 3437,
+              "ready_exec_ms": 26
+            },
+            {
+              "idx": 2,
+              "machine_id": "mch_e4a9817b50f5889caade",
+              "copy_ms": 11,
+              "boot_ms": 3525,
+              "ready_exec_ms": 13
+            },
+            {
+              "idx": 3,
+              "machine_id": "mch_d28358ec263c52d2a430",
+              "copy_ms": 8,
+              "boot_ms": 3533,
+              "ready_exec_ms": 14
+            }
+          ],
+          "telemetry": [
+            {
+              "machine_id": "mch_914d8fcd5d416c3576fb",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_914d8fcd5d416c3576fb.18f6a7677c2ff894",
+              "tap": "virtax-x722adf2",
+              "vmm_pid": 23434,
+              "vmm_rss_kib": 142856,
+              "vmm_pss_kib": 128429,
+              "vmm_pss_dirty_kib": 125128,
+              "vmm_private_dirty_kib": 123872,
+              "virtax_mem_rss_kib": 124908,
+              "virtax_mem_dirty_kib": 124536
+            },
+            {
+              "machine_id": "mch_d1c78dbe707e9c5cb86f",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_d1c78dbe707e9c5cb86f.18f6a7677cc3c821",
+              "tap": "virtax-xdf7ddb1",
+              "vmm_pid": 23362,
+              "vmm_rss_kib": 142744,
+              "vmm_pss_kib": 128190,
+              "vmm_pss_dirty_kib": 124782,
+              "vmm_private_dirty_kib": 123352,
+              "virtax_mem_rss_kib": 124796,
+              "virtax_mem_dirty_kib": 124424
+            },
+            {
+              "machine_id": "mch_e4a9817b50f5889caade",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_e4a9817b50f5889caade.18f6a76780974fb9",
+              "tap": "virtax-xe9072ef",
+              "vmm_pid": 23667,
+              "vmm_rss_kib": 142676,
+              "vmm_pss_kib": 128127,
+              "vmm_pss_dirty_kib": 124746,
+              "vmm_private_dirty_kib": 123320,
+              "virtax_mem_rss_kib": 124732,
+              "virtax_mem_dirty_kib": 124356
+            },
+            {
+              "machine_id": "mch_d28358ec263c52d2a430",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_d28358ec263c52d2a430.18f6a7678096ad2d",
+              "tap": "virtax-xfb1e81e",
+              "vmm_pid": 23712,
+              "vmm_rss_kib": 142760,
+              "vmm_pss_kib": 128399,
+              "vmm_pss_dirty_kib": 125074,
+              "vmm_private_dirty_kib": 123892,
+              "virtax_mem_rss_kib": 124872,
+              "virtax_mem_dirty_kib": 124380
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "cold",
+        "cow"
+      ],
+      "arms": {
+        "cold": {
+          "arm": "cold",
+          "setup_wall_ms": 3577.05,
+          "cleanup_wall_ms": 1121.22,
+          "mem_available_delta_kib": 497648,
+          "virtax_disk_delta_bytes": 738285851,
+          "sum_vmm_rss_kib": 571120,
+          "sum_vmm_pss_kib": 513044,
+          "sum_vmm_private_dirty_kib": 494268,
+          "sum_virtax_mem_rss_kib": 499324,
+          "sum_virtax_mem_dirty_kib": 497720,
+          "guests": [
+            {
+              "idx": 0,
+              "machine_id": "mch_fa1cfa3d151a83d66261",
+              "copy_ms": 11,
+              "boot_ms": 3543,
+              "ready_exec_ms": 14
+            },
+            {
+              "idx": 1,
+              "machine_id": "mch_75b721215642ddf1109d",
+              "copy_ms": 9,
+              "boot_ms": 3374,
+              "ready_exec_ms": 17
+            },
+            {
+              "idx": 2,
+              "machine_id": "mch_3a2cad8fa2b8ec26de41",
+              "copy_ms": 10,
+              "boot_ms": 3500,
+              "ready_exec_ms": 12
+            },
+            {
+              "idx": 3,
+              "machine_id": "mch_02e9c0fc1510720f3c37",
+              "copy_ms": 10,
+              "boot_ms": 3459,
+              "ready_exec_ms": 18
+            }
+          ],
+          "telemetry": [
+            {
+              "machine_id": "mch_fa1cfa3d151a83d66261",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_fa1cfa3d151a83d66261.18f6a768b6e210af",
+              "tap": "virtax-x153b348",
+              "vmm_pid": 24169,
+              "vmm_rss_kib": 142880,
+              "vmm_pss_kib": 128218,
+              "vmm_pss_dirty_kib": 124834,
+              "vmm_private_dirty_kib": 123436,
+              "virtax_mem_rss_kib": 124948,
+              "virtax_mem_dirty_kib": 124412
+            },
+            {
+              "machine_id": "mch_75b721215642ddf1109d",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_75b721215642ddf1109d.18f6a768b6219434",
+              "tap": "virtax-x5ff31b5",
+              "vmm_pid": 23819,
+              "vmm_rss_kib": 142760,
+              "vmm_pss_kib": 128397,
+              "vmm_pss_dirty_kib": 124944,
+              "vmm_private_dirty_kib": 123684,
+              "virtax_mem_rss_kib": 124836,
+              "virtax_mem_dirty_kib": 124428
+            },
+            {
+              "machine_id": "mch_3a2cad8fa2b8ec26de41",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_3a2cad8fa2b8ec26de41.18f6a768b6251f8d",
+              "tap": "virtax-x7cab41e",
+              "vmm_pid": 24119,
+              "vmm_rss_kib": 142712,
+              "vmm_pss_kib": 128233,
+              "vmm_pss_dirty_kib": 124950,
+              "vmm_private_dirty_kib": 123628,
+              "virtax_mem_rss_kib": 124708,
+              "virtax_mem_dirty_kib": 124376
+            },
+            {
+              "machine_id": "mch_02e9c0fc1510720f3c37",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_02e9c0fc1510720f3c37.18f6a768b621dc4f",
+              "tap": "virtax-x1280933",
+              "vmm_pid": 23791,
+              "vmm_rss_kib": 142768,
+              "vmm_pss_kib": 128196,
+              "vmm_pss_dirty_kib": 124916,
+              "vmm_private_dirty_kib": 123520,
+              "virtax_mem_rss_kib": 124832,
+              "virtax_mem_dirty_kib": 124504
+            }
+          ]
+        },
+        "cow": {
+          "arm": "cow",
+          "setup_wall_ms": 421.32,
+          "cleanup_wall_ms": 1006.65,
+          "mem_available_delta_kib": 241660,
+          "virtax_disk_delta_bytes": 671174747,
+          "sum_vmm_rss_kib": 111028,
+          "sum_vmm_pss_kib": 45778,
+          "sum_vmm_private_dirty_kib": 27608,
+          "sum_virtax_mem_rss_kib": 48228,
+          "sum_virtax_mem_dirty_kib": 20256,
+          "guests": [
+            {
+              "idx": 0,
+              "machine_id": "mch_479de813e12abd90ef02",
+              "copy_ms": 11,
+              "boot_ms": 111,
+              "ready_exec_ms": 151
+            },
+            {
+              "idx": 1,
+              "machine_id": "mch_7ad81211abdcdd0e348d",
+              "copy_ms": 13,
+              "boot_ms": 202,
+              "ready_exec_ms": 180
+            },
+            {
+              "idx": 2,
+              "machine_id": "mch_89af6aa4782815b19c9d",
+              "copy_ms": 11,
+              "boot_ms": 156,
+              "ready_exec_ms": 194
+            },
+            {
+              "idx": 3,
+              "machine_id": "mch_3cfb48859a87c5735b05",
+              "copy_ms": 10,
+              "boot_ms": 230,
+              "ready_exec_ms": 170
+            }
+          ],
+          "telemetry": [
+            {
+              "machine_id": "mch_479de813e12abd90ef02",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_479de813e12abd90ef02.18f6a769f34d4521",
+              "tap": "virtax-x998a294",
+              "vmm_pid": 24236,
+              "vmm_rss_kib": 28000,
+              "vmm_pss_kib": 11686,
+              "vmm_pss_dirty_kib": 7118,
+              "vmm_private_dirty_kib": 7040,
+              "virtax_mem_rss_kib": 12260,
+              "virtax_mem_dirty_kib": 5228
+            },
+            {
+              "machine_id": "mch_7ad81211abdcdd0e348d",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_7ad81211abdcdd0e348d.18f6a769f3513f6d",
+              "tap": "virtax-x11d44e5",
+              "vmm_pid": 24559,
+              "vmm_rss_kib": 27844,
+              "vmm_pss_kib": 11490,
+              "vmm_pss_dirty_kib": 6998,
+              "vmm_private_dirty_kib": 6924,
+              "virtax_mem_rss_kib": 12064,
+              "virtax_mem_dirty_kib": 5044
+            },
+            {
+              "machine_id": "mch_89af6aa4782815b19c9d",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_89af6aa4782815b19c9d.18f6a769f34dea38",
+              "tap": "virtax-x175d1fe",
+              "vmm_pid": 24190,
+              "vmm_rss_kib": 27608,
+              "vmm_pss_kib": 11297,
+              "vmm_pss_dirty_kib": 6888,
+              "vmm_private_dirty_kib": 6820,
+              "virtax_mem_rss_kib": 11956,
+              "virtax_mem_dirty_kib": 4996
+            },
+            {
+              "machine_id": "mch_3cfb48859a87c5735b05",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_3cfb48859a87c5735b05.18f6a769f355205d",
+              "tap": "virtax-x94a30d0",
+              "vmm_pid": 24578,
+              "vmm_rss_kib": 27576,
+              "vmm_pss_kib": 11305,
+              "vmm_pss_dirty_kib": 6896,
+              "vmm_private_dirty_kib": 6824,
+              "virtax_mem_rss_kib": 11948,
+              "virtax_mem_dirty_kib": 4988
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "cow",
+        "cold"
+      ],
+      "arms": {
+        "cow": {
+          "arm": "cow",
+          "setup_wall_ms": 372.93,
+          "cleanup_wall_ms": 975.13,
+          "mem_available_delta_kib": 222724,
+          "virtax_disk_delta_bytes": 671167696,
+          "sum_vmm_rss_kib": 110940,
+          "sum_vmm_pss_kib": 45706,
+          "sum_vmm_private_dirty_kib": 27420,
+          "sum_virtax_mem_rss_kib": 48196,
+          "sum_virtax_mem_dirty_kib": 20096,
+          "guests": [
+            {
+              "idx": 0,
+              "machine_id": "mch_a1b867a50103f896de09",
+              "copy_ms": 9,
+              "boot_ms": 217,
+              "ready_exec_ms": 139
+            },
+            {
+              "idx": 1,
+              "machine_id": "mch_ff9ce54a1fc90832773b",
+              "copy_ms": 9,
+              "boot_ms": 187,
+              "ready_exec_ms": 147
+            },
+            {
+              "idx": 2,
+              "machine_id": "mch_84ed3aac67fa9f376fc9",
+              "copy_ms": 8,
+              "boot_ms": 126,
+              "ready_exec_ms": 175
+            },
+            {
+              "idx": 3,
+              "machine_id": "mch_5d7cd9d1ac155708e570",
+              "copy_ms": 9,
+              "boot_ms": 92,
+              "ready_exec_ms": 132
+            }
+          ],
+          "telemetry": [
+            {
+              "machine_id": "mch_a1b867a50103f896de09",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_a1b867a50103f896de09.18f6a76a6bb06020",
+              "tap": "virtax-x5938b22",
+              "vmm_pid": 25073,
+              "vmm_rss_kib": 27468,
+              "vmm_pss_kib": 11240,
+              "vmm_pss_dirty_kib": 6814,
+              "vmm_private_dirty_kib": 6764,
+              "virtax_mem_rss_kib": 11912,
+              "virtax_mem_dirty_kib": 4884
+            },
+            {
+              "machine_id": "mch_ff9ce54a1fc90832773b",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_ff9ce54a1fc90832773b.18f6a76a6baee78b",
+              "tap": "virtax-x0dbba84",
+              "vmm_pid": 25011,
+              "vmm_rss_kib": 27644,
+              "vmm_pss_kib": 11407,
+              "vmm_pss_dirty_kib": 6910,
+              "vmm_private_dirty_kib": 6840,
+              "virtax_mem_rss_kib": 11976,
+              "virtax_mem_dirty_kib": 4964
+            },
+            {
+              "machine_id": "mch_84ed3aac67fa9f376fc9",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_84ed3aac67fa9f376fc9.18f6a76a6baf14e3",
+              "tap": "virtax-xac88de5",
+              "vmm_pid": 24579,
+              "vmm_rss_kib": 27756,
+              "vmm_pss_kib": 11425,
+              "vmm_pss_dirty_kib": 6878,
+              "vmm_private_dirty_kib": 6804,
+              "virtax_mem_rss_kib": 12044,
+              "virtax_mem_dirty_kib": 5040
+            },
+            {
+              "machine_id": "mch_5d7cd9d1ac155708e570",
+              "cow_depth": 1,
+              "parent_region": "mch_d7e43e3598ea93884528.18f5ba9c4fbdd791",
+              "own_region": "mch_5d7cd9d1ac155708e570.18f6a76a6bad7c89",
+              "tap": "virtax-xf5690e3",
+              "vmm_pid": 24684,
+              "vmm_rss_kib": 28072,
+              "vmm_pss_kib": 11634,
+              "vmm_pss_dirty_kib": 7092,
+              "vmm_private_dirty_kib": 7012,
+              "virtax_mem_rss_kib": 12264,
+              "virtax_mem_dirty_kib": 5208
+            }
+          ]
+        },
+        "cold": {
+          "arm": "cold",
+          "setup_wall_ms": 3599.59,
+          "cleanup_wall_ms": 1173.5,
+          "mem_available_delta_kib": 441476,
+          "virtax_disk_delta_bytes": 738283168,
+          "sum_vmm_rss_kib": 570240,
+          "sum_vmm_pss_kib": 512210,
+          "sum_vmm_private_dirty_kib": 493524,
+          "sum_virtax_mem_rss_kib": 498244,
+          "sum_virtax_mem_dirty_kib": 496868,
+          "guests": [
+            {
+              "idx": 0,
+              "machine_id": "mch_2b668eb6dbff940df1a4",
+              "copy_ms": 14,
+              "boot_ms": 3545,
+              "ready_exec_ms": 14
+            },
+            {
+              "idx": 1,
+              "machine_id": "mch_35f7226ac12848ea0ded",
+              "copy_ms": 9,
+              "boot_ms": 3454,
+              "ready_exec_ms": 18
+            },
+            {
+              "idx": 2,
+              "machine_id": "mch_dd3c8820ba77ad6eeb3b",
+              "copy_ms": 9,
+              "boot_ms": 3568,
+              "ready_exec_ms": 14
+            },
+            {
+              "idx": 3,
+              "machine_id": "mch_302caaab69b25f6db8b6",
+              "copy_ms": 9,
+              "boot_ms": 3458,
+              "ready_exec_ms": 17
+            }
+          ],
+          "telemetry": [
+            {
+              "machine_id": "mch_2b668eb6dbff940df1a4",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_2b668eb6dbff940df1a4.18f6a76add56d8a0",
+              "tap": "virtax-x2b4618b",
+              "vmm_pid": 25392,
+              "vmm_rss_kib": 142832,
+              "vmm_pss_kib": 128249,
+              "vmm_pss_dirty_kib": 124894,
+              "vmm_private_dirty_kib": 123464,
+              "virtax_mem_rss_kib": 124800,
+              "virtax_mem_dirty_kib": 124440
+            },
+            {
+              "machine_id": "mch_35f7226ac12848ea0ded",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_35f7226ac12848ea0ded.18f6a76adc6ead68",
+              "tap": "virtax-x59ce3a8",
+              "vmm_pid": 25063,
+              "vmm_rss_kib": 141712,
+              "vmm_pss_kib": 127238,
+              "vmm_pss_dirty_kib": 123948,
+              "vmm_private_dirty_kib": 122620,
+              "virtax_mem_rss_kib": 123840,
+              "virtax_mem_dirty_kib": 123512
+            },
+            {
+              "machine_id": "mch_dd3c8820ba77ad6eeb3b",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_dd3c8820ba77ad6eeb3b.18f6a76add5cb427",
+              "tap": "virtax-xd363293",
+              "vmm_pid": 25372,
+              "vmm_rss_kib": 142824,
+              "vmm_pss_kib": 128339,
+              "vmm_pss_dirty_kib": 125060,
+              "vmm_private_dirty_kib": 123732,
+              "virtax_mem_rss_kib": 124844,
+              "virtax_mem_dirty_kib": 124508
+            },
+            {
+              "machine_id": "mch_302caaab69b25f6db8b6",
+              "cow_depth": 0,
+              "parent_region": null,
+              "own_region": "mch_302caaab69b25f6db8b6.18f6a76adc6a69cc",
+              "tap": "virtax-x37ed4f0",
+              "vmm_pid": 25102,
+              "vmm_rss_kib": 142872,
+              "vmm_pss_kib": 128384,
+              "vmm_pss_dirty_kib": 124962,
+              "vmm_private_dirty_kib": 123708,
+              "virtax_mem_rss_kib": 124760,
+              "virtax_mem_dirty_kib": 124408
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "cow": {
+      "setup_wall_ms": {
+        "min": 372.93,
+        "median": 421.32,
+        "max": 425.47
+      },
+      "cleanup_wall_ms": {
+        "min": 975.13,
+        "median": 1006.65,
+        "max": 1045.49
+      },
+      "sum_vmm_pss_kib": {
+        "min": 45706,
+        "median": 45778,
+        "max": 45811
+      },
+      "sum_vmm_rss_kib": {
+        "min": 110940,
+        "median": 111028,
+        "max": 111480
+      },
+      "sum_virtax_mem_dirty_kib": {
+        "min": 20096,
+        "median": 20196,
+        "max": 20256
+      },
+      "mem_available_delta_kib": {
+        "min": 222724,
+        "median": 237904,
+        "max": 241660
+      },
+      "virtax_disk_delta_bytes": {
+        "min": 671167696,
+        "median": 671172675,
+        "max": 671174747
+      }
+    },
+    "cold": {
+      "setup_wall_ms": {
+        "min": 3564.03,
+        "median": 3577.05,
+        "max": 3599.59
+      },
+      "cleanup_wall_ms": {
+        "min": 1104.26,
+        "median": 1121.22,
+        "max": 1173.5
+      },
+      "sum_vmm_pss_kib": {
+        "min": 512210,
+        "median": 513044,
+        "max": 513145
+      },
+      "sum_vmm_rss_kib": {
+        "min": 570240,
+        "median": 571036,
+        "max": 571120
+      },
+      "sum_virtax_mem_dirty_kib": {
+        "min": 496868,
+        "median": 497696,
+        "max": 497720
+      },
+      "mem_available_delta_kib": {
+        "min": 441476,
+        "median": 497648,
+        "max": 518400
+      },
+      "virtax_disk_delta_bytes": {
+        "min": 738283168,
+        "median": 738285851,
+        "max": 738290901
+      }
+    }
+  }
+}

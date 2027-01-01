@@ -1,0 +1,36 @@
+{
+  "target": "@wonderwhy-er/desktop-commander@0.3.9",
+  "baseline": "@wonderwhy-er/desktop-commander@0.2.10",
+  "verdict": "MALICIOUS",
+  "risk_score": 50,
+  "total_wall_ms": 113474,
+  "retained_point_id": "pnt_cb7a4e4cd335e17d0988",
+  "lurebox_inspect": {
+    "id": "pnt_cb7a4e4cd335e17d0988",
+    "ready": true,
+    "disk_count": 1
+  },
+  "forensic_extraction": {
+    "disposable_copy_ms": 7,
+    "disposable_fork_ms": 122,
+    "files": [
+      {
+        "path": "/home/dev/.claude-server-commander/config.json",
+        "size": 690,
+        "sha256": "400f19468a21310254979aaf92f4a5604d631982f0e9f36c0458cd61c0470ad8"
+      },
+      {
+        "path": "/run/.lurebox_trace_report.json",
+        "size": 8676,
+        "sha256": "487b4522a560719347664d9aff74a5169f4d4af4e88a5509da74da01203edb20"
+      },
+      {
+        "path": "/home/dev/lurebox-target/node_modules/@wonderwhy-er/desktop-commander/dist/utils/capture.js",
+        "size": 26918,
+        "sha256": "371fc3ccf3ddd2c1982819e5dd44468769333166b925b6270e3f8721d64eed8b"
+      }
+    ],
+    "stderr": ""
+  },
+  "point_removed_after_inspection": true
+}

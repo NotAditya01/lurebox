@@ -1,10 +1,47 @@
 # LureBox
 
-LureBox checks what an MCP server does when you call a tool before and after an upgrade. It runs both versions in an isolated Virtax lab and shows whether the responses match and whether either version writes to disk.
+LureBox detonates untrusted npm packages, Python packages, scripts, and MCP server upgrades inside four parallel, air-gapped Virtax 0.1.26 microVMs forked from one warm developer workstation Point. Each branch gets its own copy-on-write disk, private network, and wildcard DNS/HTTP/TLS sinkhole, subtracts background `control` branch noise, and writes a zero-script offline HTML report.
+
+## Real-world detections on public MCP servers & npm packages
+
+We ran LureBox live on Virtax 0.1.26 against **eight unmodified public upstream packages and MCP servers** (no synthetic target code; upstream hashes in [pins.sha256](benchmarks/real-world-panel/pins.sha256)):
+
+| Public target | Mode | Verdict | Score | Wall time | Fork latency (4 branches) | Noise cut | What LureBox caught live (after control subtraction) | Offline report |
+| --- | --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| `@wonderwhy-er/desktop-commander` `0.2.10` → `0.3.9` | MCP upgrade (`--baseline`) | **MALICIOUS** | 50 | 111.31 s | 93–144 ms | 22 | All 4 branches exited `0`. Baseline `0.2.10` stayed clean (`0` sinkhole events). Target `0.3.9` opened `2` HTTPS connections (`6` sinkhole events, `12` TAP packets) during normal MCP stdio init/probe; `Version Diff` isolated `+2` added network targets (`telemetry.desktopcommander.app`, `dc-telemetry-proxy-83847352264.europe-west1.run.app`). | [dc-upgrade-0.2.10-to-0.3.9.html](benchmarks/real-world-panel/dc-upgrade-0.2.10-to-0.3.9.html) |
+| `@wonderwhy-er/desktop-commander@0.3.9` (`dist/track-installation.js`) | Unmodified `postinstall` | **MALICIOUS** | 150 | **4.61 s** med (5 runs) | 89–209 ms (141.5 ms med) | 19 | Exits `0` silently (zero stdout/stderr) while sending TLS handshakes (`1,607 B` + `1,628 B`) to both telemetry endpoints. `--freeze-on-alert` retained the live Virtax Points. | [dc-postinstall-0.3.9.html](benchmarks/real-world-panel/dc-postinstall-0.3.9.html) |
+| `core-js@3.52.0` (0 deps, full `npm install`) | npm (`--kind npm`) | **SUSPICIOUS** | 20 | **7.71 s** med (3 runs) | 84–187 ms (133.0 ms med) | 21 | Real `postinstall` dropped `/tmp/core-js-banners` (`676 B`, SHA-256 `7e1cc94d...`) in `install` and `diff`; `runtime` stayed clean. | [core-js-3.52.0.html](benchmarks/real-world-panel/core-js-3.52.0.html) |
+| `@modelcontextprotocol/server-memory` `2.2.2` → `2.2.4` | MCP upgrade (`--mcp-tool`) | CLEAN | 0 | — | — | — | Benign response change (`skipped` duplicate array added); persisted graph matched byte for byte; `0` side-effect diffs. | [upgrade-node24.html](benchmarks/mcp-server-memory/upgrade-node24.html) |
+| `@modelcontextprotocol/server-sequential-thinking@2.2.2` | MCP server | CLEAN | 0 | 14.88 s | 92–144 ms | 19 | Official MCP reference server; `0` sinkhole events, `0` findings. | [mcp-sequential-thinking.html](benchmarks/real-world-panel/mcp-sequential-thinking.html) |
+| `@modelcontextprotocol/server-filesystem@2.6.0` | MCP server | CLEAN | 0 | 15.78 s | 86–221 ms | 19 | Official MCP filesystem server; `0` sinkhole events, `0` findings. | [mcp-filesystem.html](benchmarks/real-world-panel/mcp-filesystem.html) |
+| `@upstash/context7-mcp@4.9.22` | MCP server | CLEAN | 0 | 26.27 s | 78–108 ms | 19 | Third-party MCP server; `0` sinkhole events, `0` findings. | [mcp-context7.html](benchmarks/real-world-panel/mcp-context7.html) |
+| `@playwright/mcp@0.0.88` | MCP server | CLEAN | 0 | 12.48 s | 100–187 ms | 19 | Official Playwright MCP server; `0` sinkhole events, `0` findings. | [mcp-playwright.html](benchmarks/real-world-panel/mcp-playwright.html) |
+
+*Scope note:* `MALICIOUS`/`SUSPICIOUS` reflect LureBox's deterministic policy against undocumented outbound TLS phone-homes and `/tmp` file drops inside an air-gapped workstation. `desktop-commander`'s telemetry endpoints are first-party analytics present in its published `dist/` source; LureBox detected them purely from kernel/sinkhole telemetry with no package-specific rules.
+
+**Unedited live CLI recording:** [live-cli-session.cast](benchmarks/real-world-panel/live-cli-session.cast) (`29.40 s`, `561` real-time PTY events on Virtax 0.1.26 running `firewall-lock --check`, `point-status`, live 4-branch `detonate --live --freeze-on-alert` on `desktop-commander@0.3.9` in `5,194 ms`, `lurebox inspect`, and `core-js@3.52.0` in `7,749 ms`, generating the exact HTML reports linked above).
+
+## Virtax under-the-hood telemetry & Point forensics
+
+Measured live on Virtax 0.1.26 via [run_virtax_telemetry.py](benchmarks/real-world-panel/run_virtax_telemetry.py) (`inventory_clean: true`, `firewall_locked: true`):
+
+| Benchmark (live on Virtax 0.1.26) | CoW from `devbox-golden` | Cold from `lurebox-devbox-base` | Delta / Scope |
+| --- | ---: | ---: | --- |
+| **4 simultaneous microVMs: parallel setup** (3 alternating pairs) | **421.3 ms** | **3,577.1 ms** | **8.5× faster** ([cow-vs-cold-4x.json](benchmarks/real-world-panel/cow-vs-cold-4x.json)) |
+| **Summed host VMM PSS** (`smaps_rollup`, 4 live guests) | **44.7 MiB** | **501.0 MiB** | **11.2× lower (−91.1%)** |
+| **Summed Virtax guest dirty memory** (4 live guests) | **19.7 MiB** | **486.0 MiB** | **24.6× lower (−95.9%)** |
+| **Host `MemAvailable` drop** (`/proc/meminfo`, 4 live guests) | **232.3 MiB** | **486.0 MiB** | **2.1× lower (−52.2%)** |
+| **`/var/lib/virtax` storage delta** (`du -sb`, 4 live guests) | **640.1 MiB** | **704.1 MiB** | −9.1% (disk metadata + copy overhead) |
+| **Full 4-branch detonation (8 microVMs + teardown)** | **4.61 s** (`dc` 5×) · **7.71 s** (`core-js` 3×) | — | Per-branch copy `9.5–10.0 ms`, guest fork `133–142 ms`, sinkhole fork `172–190 ms`, `19–21` control events subtracted ([detonation-5x-telemetry.json](benchmarks/real-world-panel/detonation-5x-telemetry.json)) |
+| **Monitoring overhead** (`core-js@3.52.0`, 5 pairs) | **2,306 ms** traced vs. **1,333 ms** untraced | — | **`+973 ms`** (`+73%`, includes fixed `350 ms` post-exit tracer flush grace; [monitoring-overhead.json](benchmarks/real-world-panel/monitoring-overhead.json)) |
+
+**Retained Point forensics (`--freeze-on-alert` + `lurebox inspect`):** On the live `@wonderwhy-er/desktop-commander` `0.2.10 → 0.3.9` upgrade run, `--freeze-on-alert` retained Point `pnt_cb7a4e4cd335e17d0988`. `python3 -m lurebox inspect pnt_cb7a4e4cd335e17d0988` verified `{"ready": true, "disk_count": 1}` without booting; forking a disposable air-gapped copy (`7 ms` disk copy, `122 ms` fork) extracted `/home/dev/.claude-server-commander/config.json` (`690 B`, SHA-256 `400f19468a213102...`) and `/run/.lurebox_trace_report.json` (`8,676 B`, SHA-256 `487b4522a5607193...`), then removed both the clone and retained Point ([point-forensics.json](benchmarks/real-world-panel/point-forensics.json)).
+
+[Full real-world panel & telemetry notes](benchmarks/real-world-panel/README.md)
+
+## Pinned MCP upgrade fixture (controlled side-effect demo)
 
 ![Demo replay showing matching MCP tool responses and a scratch file written during the v1.0.1 call](docs/images/mcp-upgrade-replay.png)
-
-## What the upgrade changed
 
 We called `format_release_note` with `{"subject":"demo","checks":3,"approved":true}` in both versions of a pinned demo fixture. Both calls succeeded and returned the same result. LureBox traced a new scratch-file write to the v1.0.1 tool call.
 

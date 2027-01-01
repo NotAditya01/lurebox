@@ -1,0 +1,99 @@
+{
+  "workload": "core-js@3.52.0 npm install --ignore-scripts=false inside forked devbox-golden guest",
+  "pairs": [
+    {
+      "pair": 1,
+      "traced": {
+        "traced": true,
+        "rc": 0,
+        "exec_ms": 2319,
+        "openat": 0,
+        "execs": 9,
+        "created": 1
+      },
+      "untraced": {
+        "traced": false,
+        "rc": 0,
+        "exec_ms": 1333
+      }
+    },
+    {
+      "pair": 2,
+      "untraced": {
+        "traced": false,
+        "rc": 0,
+        "exec_ms": 1367
+      },
+      "traced": {
+        "traced": true,
+        "rc": 0,
+        "exec_ms": 2322,
+        "openat": 0,
+        "execs": 9,
+        "created": 1
+      }
+    },
+    {
+      "pair": 3,
+      "traced": {
+        "traced": true,
+        "rc": 0,
+        "exec_ms": 2299,
+        "openat": 0,
+        "execs": 9,
+        "created": 1
+      },
+      "untraced": {
+        "traced": false,
+        "rc": 0,
+        "exec_ms": 1200
+      }
+    },
+    {
+      "pair": 4,
+      "untraced": {
+        "traced": false,
+        "rc": 0,
+        "exec_ms": 1282
+      },
+      "traced": {
+        "traced": true,
+        "rc": 0,
+        "exec_ms": 2270,
+        "openat": 0,
+        "execs": 9,
+        "created": 1
+      }
+    },
+    {
+      "pair": 5,
+      "traced": {
+        "traced": true,
+        "rc": 0,
+        "exec_ms": 2306,
+        "openat": 0,
+        "execs": 9,
+        "created": 1
+      },
+      "untraced": {
+        "traced": false,
+        "rc": 0,
+        "exec_ms": 1372
+      }
+    }
+  ],
+  "summary": {
+    "traced_ms": {
+      "min": 2270,
+      "median": 2306,
+      "max": 2322
+    },
+    "untraced_ms": {
+      "min": 1200,
+      "median": 1333,
+      "max": 1372
+    },
+    "median_overhead_ms": 973,
+    "median_overhead_pct": 72.99
+  }
+}
